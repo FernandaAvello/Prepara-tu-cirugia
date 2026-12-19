@@ -73,10 +73,10 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | Prueba | Resultado |
 |---|---|
 | `vue-tsc` (TypeScript estricto) | sin errores |
-| Vitest | **76 / 76** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos, **contraste de la paleta**, texto para voz y elección de voz, y generador de `.ics`) |
-| Playwright (Chromium) | **83 / 83** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión, lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión). Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
+| Vitest | **106 / 106** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, **cambio de hora de Chile con reloj fijo y 5 zonas horarias del equipo**, N°231, integridad de datos, **contraste de la paleta**, texto para voz y elección de voz, y generador de `.ics`) |
+| Playwright (Chromium) | **84 / 84** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión (también voz, alto contraste, calendario e impresión), lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión). Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
 | axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha, paneles abiertos y **con alto contraste activado** |
-| Lighthouse 13.9 (móvil, build servido) | Accesibilidad **100** en Mi plan, Centro y Enfermera y **96** en Inicio; Buenas prácticas **100** en las cuatro. *Medición anterior al último rediseño de tarjetas; se vuelve a medir antes de la entrega.* |
+| Lighthouse 13.9 (móvil, build servido, tras el último rediseño) | Accesibilidad **100**, Buenas prácticas **100** y Rendimiento **99–100** en las 4 vistas; SEO 91 (solo falta `robots.txt`, que no aplica a una demo) |
 
 | Criterio | Cómo se verifica |
 |---|---|
@@ -87,8 +87,6 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | CA6 | axe en cada vista y estado |
 | CA7 | 09:00 del 11-01-2027 → exactamente PAC-063, PAC-067, PAC-070; PAC-066 «Al día» |
 | Offline | tras la primera carga, con la red cortada, la app recarga y navega |
-
-En Inicio, Lighthouse marca solo la auditoría `target-size`: en su emulación (412×823, sin desplazar la página) la barra inferior fija cubre parte del botón «Ver mi plan». Al desplazar la página el botón queda completo y axe no reporta nada, pero es un detalle de diseño que conviene vigilar.
 
 ### Límites conocidos
 - El 200 % se simula con `font-size: 200 %` en la raíz (todo está en `rem`), no con el zoom real de cada dispositivo.
