@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+test-results
+playwright-report
+*.local
+.claude/settings.local.json
+
+# Archivos de trabajo privados (no publicar)
+CLAUDE.md
+docs/SPEC.md
+docs/PLAN.md
+.claude/
