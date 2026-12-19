@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "shots": "playwright test tests/e2e/screenshots.spec.ts"
   },
   "dependencies": {
     "vue": "^3.5.47",
