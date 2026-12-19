@@ -47,10 +47,10 @@ test('CA3: cambio simulado recalcula y muestra Antes / Nuevo; se puede restaurar
 
 test('código inválido muestra error; código válido abre el plan', async ({ page }) => {
   await page.goto('/#/')
-  await page.getByLabel('Código de cirugía').fill('nada')
+  await page.getByLabel('Escribe el código de tu cirugía').fill('nada')
   await page.getByRole('button', { name: 'Ver mi plan' }).click()
   await expect(page.getByRole('alert')).toContainText('No encontramos')
-  await page.getByLabel('Código de cirugía').fill(' pac-063 ')
+  await page.getByLabel('Escribe el código de tu cirugía').fill(' pac-063 ')
   await page.getByRole('button', { name: 'Ver mi plan' }).click()
   await expect(page).toHaveURL(/plan\/PAC-063/)
 })

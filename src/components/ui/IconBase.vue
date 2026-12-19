@@ -1,7 +1,7 @@
 <script setup lang="ts">
 export type IconName =
   | 'check' | 'check-circle' | 'alert' | 'ban' | 'bag' | 'clock' | 'calendar' | 'clipboard'
-  | 'building' | 'pulse' | 'copy' | 'phone' | 'search' | 'info' | 'undo' | 'arrow-right'
+  | 'building' | 'pulse' | 'copy' | 'phone' | 'search' | 'info' | 'undo' | 'arrow-right' | 'home' | 'share' | 'volume' | 'arrow-left' | 'users' | 'type'
 
 defineProps<{ name: IconName }>()
 
@@ -22,13 +22,19 @@ const paths: Record<IconName, string> = {
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
   'arrow-right': '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  volume: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  'arrow-left': '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
 }
 </script>
 
 <template>
   <!-- Decorativo: el significado siempre va en el texto vecino. -->
   <svg
-    class="size-6 shrink-0"
+    class="size-[1.4em] shrink-0"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

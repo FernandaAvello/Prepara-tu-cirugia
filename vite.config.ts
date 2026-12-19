@@ -15,7 +15,7 @@ export default defineConfig({
         short_name: 'Mi cirugía',
         description: 'Guía clara para preparar una cirugía ambulatoria. Datos ficticios de demostración.',
         lang: 'es-CL',
-        theme_color: '#1d4ed8',
+        theme_color: '#0369a1',
         background_color: '#f8fafc',
         display: 'standalone',
         start_url: '.',
@@ -27,7 +27,7 @@ export default defineConfig({
           { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'], navigateFallback: 'index.html' },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,ico,json,woff2}'], navigateFallback: 'index.html' },
     }),
   ],
 })

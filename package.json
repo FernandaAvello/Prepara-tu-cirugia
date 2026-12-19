@@ -12,6 +12,7 @@
     "shots": "cross-env SHOTS=1 playwright test tests/e2e/screenshots.spec.ts"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.2",
     "vue": "^3.5.47",
     "vue-router": "^5.7.6"
   },

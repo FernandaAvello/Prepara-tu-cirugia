@@ -21,7 +21,7 @@ test.describe('CA6 axe en cada vista', () => {
     await page.goto('/#/plan/PAC-061')
     await page.getByText('Simular cambio de fecha').click()
     await page.getByRole('button', { name: /Aplicar cambio/ }).click()
-    await page.getByText('Ver el resumen').click()
+    await page.getByText('Ver el texto del resumen').click()
     await page.locator('[data-paso="S1"]').getByRole('checkbox').check()
     expect(await axe(page)).toEqual([])
     await page.goto('/#/centro')
@@ -95,7 +95,7 @@ test('CA5: teclado — Tab recorre, Space marca, foco siempre visible', async ({
 
 test('CA5: Enter en botones y navegación entre pestañas con teclado', async ({ page }) => {
   await page.goto('/#/')
-  await page.getByLabel('Código de cirugía').focus()
+  await page.getByLabel('Escribe el código de tu cirugía').focus()
   await page.keyboard.type('PAC-064')
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/plan\/PAC-064/)
@@ -114,7 +114,48 @@ test('PWA: funciona sin conexión tras la primera carga', async ({ page, context
   await page.reload() // el SW ya controla la página
   await context.setOffline(true)
   await page.reload()
-  await expect(page.locator('h1')).toContainText('Prepara tu cirugía')
-  await page.getByRole('link', { name: 'Establecimiento' }).click()
+  await expect(page.locator('h1')).toContainText('Tu cirugía, paso a paso')
+  await page.getByRole('link', { name: 'Centro' }).click()
   await expect(page.getByText('Avenida Ficticia 1234, Providencia, Metropolitana de Santiago')).toBeVisible()
+})
+
+test('CA4 legibilidad: al 200 % en 360 px las columnas de texto siguen siendo legibles (no una letra por línea)', async ({ page }) => {
+  await page.goto('/#/plan/PAC-061')
+  await page.locator('h1').waitFor()
+  await textoAl200(page)
+  const medidas = await page.evaluate(() => {
+    const ancho = (sel: string) => document.querySelector<HTMLElement>(sel)!.getBoundingClientRect().width
+    return {
+      titulo: ancho('[data-paso="S1"] h3'),
+      descripcion: ancho('[data-paso="S1"] p.text-slate-800'),
+      boton: ancho('[data-paso="S1"] label span.min-w-0'),
+      hero: ancho('#hero-titulo + p'),
+    }
+  })
+  for (const [k, w] of Object.entries(medidas)) expect(w, k).toBeGreaterThanOrEqual(170)
+})
+
+test('barra inferior: cada etiqueta cabe en una sola línea (sin partir palabras) con letra grande', async ({ page }) => {
+  for (const modo of ['normal', 'selector 150 %', '200 %']) {
+    await page.goto('/#/plan/PAC-061')
+    await page.evaluate(() => localStorage.clear())
+    if (modo === 'selector 150 %') {
+      await page.reload()
+      for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Letra más grande' }).click()
+    } else {
+      await page.reload()
+      if (modo === '200 %') await textoAl200(page)
+    }
+    await page.locator('h1').waitFor()
+    await page.waitForTimeout(150)
+    const lineas = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('nav a span')].map((s) => {
+        const px = parseFloat(getComputedStyle(s).fontSize)
+        return { t: s.textContent, lineas: Math.round(s.getBoundingClientRect().height / (px * 1.6)) }
+      }),
+    )
+    for (const l of lineas) expect(l.lineas, `${modo}: ${l.t}`).toBe(1)
+    const r = await sinDesborde(page)
+    expect(r.scrollWidth).toBeLessThanOrEqual(r.innerWidth)
+  }
 })

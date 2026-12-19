@@ -6,16 +6,18 @@ import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import TimelineStep from '../components/patient/TimelineStep.vue'
 import SimulationPanel from '../components/patient/SimulationPanel.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
+import CodeEntryForm from '../components/CodeEntryForm.vue'
+import IconBase from '../components/ui/IconBase.vue'
 import { usePatientPlan } from '../composables/usePatientPlan'
 import { useAnnouncer } from '../composables/useAnnouncer'
 import { formatDiaCompleto, formatHora } from '../domain/dateCalculator'
-import { tablasN231, TIPO_IDENT_HISTORIA_CLINICA } from '../data'
+import { tablasN231 } from '../data'
 
 const route = useRoute()
 const codigo = computed(() => String(route.params.codigo ?? ''))
 const {
   paciente, procedimiento, estado, inicioOriginal, inicioActual, hayCambio, plan, avance, siguiente,
-  cambioDisponible, resumen, alternar, aplicarCambio, restaurar,
+  cambioDisponible, resumen, queryCompartir, alternar, aplicarCambio, restaurar,
 } = usePatientPlan(codigo)
 const { announce } = useAnnouncer()
 
@@ -45,38 +47,53 @@ function onRestaurar() {
   restaurar()
   announce('Restauramos la fecha original de tu cirugía y recalculamos tus horarios.')
 }
-
 </script>
 
 <template>
   <template v-if="paciente && procedimiento">
-    <h1 id="vista-titulo" tabindex="-1" class="text-3xl font-bold leading-tight">Mi plan</h1>
-    <div class="mt-2 text-base text-slate-900">
-      <p><span class="font-semibold">{{ etiquetaId }}:</span> {{ paciente.paciente_id }}<template v-if="paciente.tipo_identificador === TIPO_IDENT_HISTORIA_CLINICA && paciente.codigo_cirugia"> · Cirugía {{ paciente.codigo_cirugia }}</template></p>
-      <p>{{ procedimiento.nombre }} <span class="text-slate-700">({{ especialidad }})</span></p>
-      <p class="text-lg font-bold">
-        Cirugía: {{ formatHora(inicioActual) }} del {{ formatDiaCompleto(inicioActual) }}
+    <RouterLink to="/" class="btn-ghost -ml-2 !justify-start !px-2">
+      <IconBase name="arrow-left" />
+      <span>Cambiar de paciente o código</span>
+    </RouterLink>
+
+    <h1 id="vista-titulo" tabindex="-1" class="mt-1 text-4xl font-bold leading-tight text-sky-900">Mi plan</h1>
+
+    <div class="card mt-3 !border-sky-700">
+      <p class="text-lg text-slate-800"><span class="font-bold">{{ etiquetaId }}:</span> {{ paciente.paciente_id }}</p>
+      <p class="text-xl font-bold text-slate-900">{{ procedimiento.nombre }}</p>
+      <p class="text-base text-slate-700">Especialidad: {{ especialidad }}</p>
+      <p class="mt-3 inline-flex max-w-full items-start gap-2 rounded-xl bg-sky-700 px-3 py-2 text-2xl font-bold text-white hora">
+        <IconBase name="calendar" class="mt-0.5" />
+        <span class="min-w-0">Cirugía: {{ formatHora(inicioActual) }} del {{ formatDiaCompleto(inicioActual) }}</span>
       </p>
     </div>
 
-    <div class="mt-4 flex flex-col gap-4">
-      <HeroNextStep :paso="siguiente" :avance="avance" />
+    <div class="mt-5 flex flex-col gap-5">
+      <HeroNextStep :paso="siguiente" :avance="avance" @marcar="(id) => onCambiar(id, true)" />
       <ChangeDateBanner
         v-if="hayCambio"
         :antes="inicioOriginal"
         :nuevo="inicioActual"
         :motivo="estado.motivo"
+        :pasos="plan"
         @restaurar="onRestaurar"
       />
 
       <section aria-labelledby="pasos-titulo">
-        <h2 id="pasos-titulo" class="text-2xl font-bold">Todos tus pasos</h2>
-        <ol class="mt-3 m-0 flex list-none flex-col gap-3 p-0">
-          <TimelineStep v-for="p in plan" :key="p.id" :paso="p" @cambiar="onCambiar" />
+        <h2 id="pasos-titulo" class="text-3xl font-bold text-sky-900">Todos tus pasos</h2>
+        <p class="mt-2 flex items-start gap-2 rounded-xl border-2 border-sky-700 bg-sky-50 p-3 text-lg text-sky-950">
+          <IconBase name="info" class="mt-0.5" />
+          <span class="min-w-0">Cuando termines un paso, toca el botón <strong>«Ya lo cumplí»</strong> de ese paso.</span>
+        </p>
+        <ol class="m-0 mt-4 flex list-none flex-col gap-4 p-0">
+          <TimelineStep v-for="(p, idx) in plan" :key="p.id" :paso="p" :numero="idx + 1" :total="plan.length" @cambiar="onCambiar" />
         </ol>
       </section>
 
-      <ShareSummary :texto="resumen" />
+      <ShareSummary
+        :texto="resumen"
+        :vista-simple="{ name: 'acompanante', params: { codigo: paciente.paciente_id }, query: queryCompartir }"
+      />
       <SimulationPanel
         :key="paciente.paciente_id + inicioActual"
         :cambio="cambioDisponible"
@@ -85,9 +102,14 @@ function onRestaurar() {
       />
     </div>
   </template>
+
   <template v-else>
-    <h1 id="vista-titulo" tabindex="-1" class="text-3xl font-bold">No encontramos ese código</h1>
-    <p class="mt-2 text-lg">Revisa que esté bien escrito o elige un paciente de demostración.</p>
-    <RouterLink to="/" class="btn-primary mt-4 w-full">Volver al inicio</RouterLink>
+    <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">
+      {{ codigo ? 'No encontramos ese código' : 'Primero, tu código' }}
+    </h1>
+    <p class="mb-4 mt-2 text-xl text-slate-800">
+      {{ codigo ? 'Revisa que esté bien escrito e inténtalo de nuevo.' : 'Escríbelo para ver tu plan.' }}
+    </p>
+    <CodeEntryForm />
   </template>
 </template>

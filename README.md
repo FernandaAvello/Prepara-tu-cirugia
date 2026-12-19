@@ -17,6 +17,20 @@ Requiere Node 20+ y `npx playwright install chromium` la primera vez. `npm run s
 
 Ruta rápida: en **Inicio**, tocar «PAC-061» (CA1–CA3), luego **Enfermera** → «Probar caso CA7».
 
+## Historias de usuario → dónde se cumplen
+
+| Historia | Dónde | Prueba |
+|---|---|---|
+| Paciente: ingresar el código y ver mi plan con fechas y horas | **Inicio**: campo grande «Escribe el código de tu cirugía» (acepta `PAC-061` o `CIR-4821`). «Mi plan» sin código pide el código ahí mismo | `historias.spec.ts`, CA1, CA2 |
+| Paciente: ver ahora mismo lo siguiente | Tarjeta azul «Tu próximo paso» arriba de todo, con hora, avance y botón **Escuchar este paso** | R2 en `patient.spec.ts` |
+| Paciente: marcar lo que ya hice | Botón grande **«Ya lo cumplí»** en cada paso (pasa a «Completado» en verde) y también en «Tu próximo paso» | `historias.spec.ts`, CA5 |
+| Acompañante: compartir o ver una vista simple | **Copiar resumen**, **Compartir…** (si el dispositivo lo permite) y **Vista simple para acompañante** (`#/acompanante/PAC-061?m=S1,S2&i=…`): letra grande, solo lectura, con las marcas y la fecha del enlace | `historias.spec.ts` |
+| Paciente: ver qué instrucciones cambiaron | Aviso «La fecha de tu cirugía cambió» con la lista «Qué instrucciones cambiaron» y Antes/Nuevo en cada paso | CA3, `historias.spec.ts` |
+| Enfermera: quién tiene pasos críticos sin marcar a menos de 24 h | **Enfermera**: «3 pacientes necesitan ayuda», pasos críticos faltantes y «Llamar acompañante» (simulado) | CA7 |
+
+## Navegación
+Siempre hay una salida: la marca «Prepara tu cirugía» (arriba) y la pestaña **Inicio** llevan al inicio; el plan tiene «Cambiar de paciente o código»; y la app recuerda al último paciente («Continuar con…»). Barra inferior: **Inicio · Mi plan · Centro · Enfermera** (4 pestañas con icono y texto; «Centro» abre la vista Establecimiento).
+
 ## Problema de usuario priorizado
 
 Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hace es **no saber cuándo dejar de comer o de tomar un medicamento**, y no darse cuenta si algo cambió. Por eso la pantalla principal muestra arriba el **próximo paso con fecha y hora exactas** y el avance (`2 de 7 pasos (28%)`); si la fecha de la cirugía cambia, todo se recalcula y cada hora muestra **Antes** y **Nuevo**. Para el equipo clínico, la vista Enfermera detecta a quien está a menos de 24 h y aún no marca un paso crítico.
@@ -31,6 +45,8 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 - **Triage literal según la regla**: `0 < horas < 24` y algún paso crítico sin marcar, aunque ese paso aún no venza. En la tarjeta se informa si ya venció.
 - **La lista de Enfermera no incluye a los 3 pacientes demo**, para que el caso CA7 dé exactamente PAC-063, PAC-067 y PAC-070.
 - **Norma Técnica N°231**: los CSV oficiales se leen tal cual (`?raw`) y se usan para la dirección, la especialidad y el rótulo «Número de Historia Clínica». Los códigos quedan en un `<details>` «Detalles técnicos».
+- **Pensado para personas mayores**: botones de al menos 48 px (se comprueba en un test), letra base de 16 px con **selector de tamaño (A− / A+ hasta 150 %)** que se recuerda, **lectura en voz alta** del próximo paso (Web Speech, si el navegador tiene voz en español), instrucciones explícitas («toca Ya lo cumplí»), texto en frases cortas y color con significado (azul = hacer, naranja = no hacer, verde = hecho, rojo = crítico, ámbar = cambió) **siempre acompañado de icono y texto**.
+- **Etiquetas sin ruido**: en vez de poner chips para todo, cada dato se dice una vez, con la señal más fuerte, y solo si se sale de lo normal. El tipo del dato (`hacer` / `no hacer` / `llevar`) es una categoría interna y **se traduce** a lenguaje del paciente en el encabezado (`Paso 4 de 7 · Qué evitar`; ver `src/domain/tipoPaso.ts`) junto al icono de color; **Crítico** es un aviso rojo que explica por qué importa; **Completado** lo dice el botón verde; **Fecha cambiada** es el título del bloque Antes / Nuevo. «Pendiente» no se etiqueta (es el estado normal y el botón «Ya lo cumplí» ya lo dice). Los chips quedan solo donde son el estado principal: **Necesita ayuda / Al día** en Enfermera.
 - **Accesibilidad**: elementos nativos, foco `:focus-visible` de 3 px, enlace «Saltar al contenido», foco al título al cambiar de vista, `aria-live` al marcar pasos/copiar/cambiar fecha, estados siempre con icono + texto + borde, `scroll-padding` para que la barra inferior no tape el foco.
 
 ### Alternativas descartadas
@@ -47,8 +63,8 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | Prueba | Resultado |
 |---|---|
 | `vue-tsc` (TypeScript estricto) | sin errores |
-| Vitest | **27 / 27** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos) |
-| Playwright (Chromium) | **27 / 27** |
+| Vitest | **44 / 44** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos y **contraste de la paleta**) |
+| Playwright (Chromium) | **60 / 60** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión) |
 | axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha y paneles abiertos |
 
 | Criterio | Cómo se verifica |
@@ -65,8 +81,26 @@ No se ejecutó Lighthouse; axe es la verificación automática de accesibilidad 
 
 ### Límites conocidos
 - El 200 % se simula con `font-size: 200 %` en la raíz (todo está en `rem`), no con el zoom real de cada dispositivo.
-- Con texto al 200 % las etiquetas de la barra inferior («Establecimiento») pueden partirse dentro de la palabra para no desbordar; nada se corta ni obliga a desplazarse de lado.
+- Con texto al 200 % en 360 px el texto es muy grande (36 px) y las palabras largas («medicamento») pueden partirse en dos líneas dentro de las tarjetas; nada se corta ni obliga a desplazarse de lado.
+- La lectura en voz alta depende de que el dispositivo tenga una voz en español; si no, el botón no aparece.
+- El enlace de la vista simple lleva las marcas y la fecha en la URL (no hay backend para sincronizar), así que muestra una «foto» del plan al momento de compartir.
 - En la lista de Enfermera no hay nombres de paciente ni de acompañante en los datos, por lo que el buscador usa código y procedimiento, y «Llamar acompañante» es solo una simulación.
+
+## Guía de diseño visual (adoptada con ajustes)
+Se adoptó `docs/gu_a_de_dise_o_y_accesibilidad_color_y_tipograf_a.md`: fuente **Inter** (la alternativa que propone la guía; se descartó Atkinson Hyperlegible porque su cero con barra desconcertaba), fondo `slate-50`, primario **sky-700** sólido, texto base de 18 px, horas en negrita de 24 px o más con cifras tabulares y estados con color + icono + texto. Ajustes sobre la guía, y por qué:
+
+| Tema | Decisión |
+|---|---|
+| Fuente | **Alojada en el proyecto** (`@fontsource`) y precacheada, no por Google Fonts: funciona sin conexión y no envía datos a terceros. Solo pesos 400 y 700 y solo el subconjunto latino (tildes y ñ). Inter sí tiene cifras tabulares, comprobado midiendo «1111» y «0000». Test: no hay solicitudes externas y carga sin red |
+| Tamaño base | `html { font-size: 100% }`, no 16 px: respeta la letra que la persona configuró en su navegador. Cuerpo a 1,125 rem |
+| Espaciado | En **px**, no `rem`: con texto al 200 % solo crece la letra; si los márgenes también se duplican, en 360 px la columna de texto queda de ~40 px y se parten las palabras |
+| Foco | **Dos tonos**: anillo blanco + contorno azul `#1d4ed8`. Con solo azul, el foco no se ve sobre un relleno `sky-700` (contraste 1,13:1) |
+| Bordes | Tarjetas `slate-300` (decorativo). **Campos, casillas y botones ≥ 3:1** (WCAG 1.4.11) |
+| Texto mínimo | 16 px, también en badges y avisos (la guía permitía 14 px) |
+| Colores | Sólidos, sin degradados, para poder medir el contraste. Textos de estado en tonos 800/900 (todos ≥ 4,5:1, probado en `contraste.spec.ts`) |
+| Vocabulario | Se mantienen **Antes / Nuevo** y **Completado** del SPEC y CA3 (la guía decía «Ahora» y «Listo») |
+| Alto contraste | Soporte de `prefers-contrast: more` y `forced-colors` en lugar de «evitar blanco puro», que solo aplica a modo oscuro |
+| Barra inferior | Con letra ampliada (> 17 px por rem) pasa a **2 columnas** para que ninguna etiqueta se parta; se comprueba en normal, A+ al 150 % y 200 % |
 
 ## Capturas
 En `docs/capturas/`: móvil 360 px, móvil 360 px con texto al 200 % y escritorio, de cada vista, más el plan con cambio de fecha.

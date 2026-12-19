@@ -27,7 +27,7 @@ function probarCA7() {
     <p class="mt-1 text-base text-slate-800">
       Ahora simulado: <strong>{{ formatHora(clock.ahora.value) }} del {{ formatDiaCompleto(clock.ahora.value) }}</strong>
     </p>
-    <label for="ahora-sim" class="mt-3 block text-base font-semibold">Cambiar fecha y hora</label>
+    <label for="ahora-sim" class="mt-3 block text-base font-bold">Cambiar fecha y hora</label>
     <input id="ahora-sim" v-model="valor" type="datetime-local" class="field mt-1" />
     <button type="button" class="btn-secondary mt-3 w-full" @click="probarCA7">
       Probar caso CA7 (11-01-2027 09:00)

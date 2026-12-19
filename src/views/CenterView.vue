@@ -8,7 +8,7 @@ const tipoId = tablasN231.tipoIdentificador[TIPO_IDENT_HISTORIA_CLINICA]
 </script>
 
 <template>
-  <h1 id="vista-titulo" tabindex="-1" class="text-3xl font-bold leading-tight">Establecimiento</h1>
+  <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">Establecimiento</h1>
 
   <section class="card mt-4" aria-labelledby="centro-nombre">
     <h2 id="centro-nombre" class="flex items-start gap-2 text-xl font-bold">
@@ -17,11 +17,11 @@ const tipoId = tablasN231.tipoIdentificador[TIPO_IDENT_HISTORIA_CLINICA]
     </h2>
     <dl class="mt-3 flex flex-col gap-3 text-base">
       <div>
-        <dt class="font-semibold">Dirección</dt>
+        <dt class="font-bold">Dirección</dt>
         <dd class="text-lg">{{ dir.legible }}</dd>
       </div>
       <div>
-        <dt class="font-semibold">Dónde llegar</dt>
+        <dt class="font-bold">Dónde llegar</dt>
         <dd class="text-lg">{{ establecimiento.recepcion }}</dd>
       </div>
     </dl>
@@ -39,15 +39,15 @@ const tipoId = tablasN231.tipoIdentificador[TIPO_IDENT_HISTORIA_CLINICA]
     </p>
     <dl class="mt-3 flex flex-col gap-3 text-base">
       <div v-for="c in dir.codigos" :key="c.etiqueta">
-        <dt class="font-semibold">{{ c.etiqueta }}</dt>
+        <dt class="font-bold">{{ c.etiqueta }}</dt>
         <dd>{{ c.codigo }} → {{ c.valor }}</dd>
       </div>
       <div>
-        <dt class="font-semibold">Tipo de identificador del paciente</dt>
+        <dt class="font-bold">Tipo de identificador del paciente</dt>
         <dd>{{ TIPO_IDENT_HISTORIA_CLINICA }} → {{ tipoId }}</dd>
       </div>
       <div>
-        <dt class="font-semibold">Código DEIS del establecimiento</dt>
+        <dt class="font-bold">Código DEIS del establecimiento</dt>
         <dd>{{ establecimiento.codigo_deis }} (inventado, no corresponde a un establecimiento real)</dd>
       </div>
     </dl>

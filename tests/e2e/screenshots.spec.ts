@@ -7,6 +7,7 @@ test.skip(!process.env.SHOTS, 'solo con npm run shots')
 const vistas = [
   ['inicio', '/#/'],
   ['plan', '/#/plan/PAC-061'],
+  ['acompanante', '/#/acompanante/PAC-061?m=S1,S2'],
   ['centro', '/#/centro'],
   ['enfermera', '/#/enfermera'],
 ] as const

@@ -27,13 +27,13 @@ function vencimiento(iso: string): string {
       <StatusBadge :kind="r.estado === 'necesita_ayuda' ? 'ayuda' : 'aldia'" />
     </div>
     <p class="mt-1 text-base text-slate-800">{{ procedimiento }}</p>
-    <p class="mt-1 text-base font-semibold">{{ tiempo() }}</p>
+    <p class="mt-1 text-base font-bold">{{ tiempo() }}</p>
     <p v-if="r.estado === 'al_dia' && r.horasRestantes >= 24" class="text-base text-slate-800">
       Sin alerta: faltan más de 24 horas.
     </p>
 
     <div v-if="r.estado === 'necesita_ayuda'" class="mt-3 rounded-lg border-2 border-red-700 bg-red-50 p-3">
-      <p class="text-base font-semibold text-red-800">Paso crítico sin marcar:</p>
+      <p class="text-base font-bold text-red-800">Paso crítico sin marcar:</p>
       <ul class="m-0 mt-1 list-disc pl-5 text-base text-slate-900">
         <li v-for="p in r.pasosCriticosFaltantes" :key="p.id">
           {{ p.titulo }} — {{ p.fechaHoraLegible }} ({{ vencimiento(p.fechaHoraIso) }})
@@ -43,7 +43,7 @@ function vencimiento(iso: string): string {
         <IconBase name="phone" />
         <span>Llamar acompañante</span>
       </button>
-      <p v-if="aviso" role="status" class="mt-2 text-base font-semibold text-slate-900">{{ aviso }}</p>
+      <p v-if="aviso" role="status" class="mt-2 text-base font-bold text-slate-900">{{ aviso }}</p>
     </div>
   </li>
 </template>

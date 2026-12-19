@@ -111,6 +111,20 @@ export function usePatientPlan(codigo: Ref<string>) {
     guardar()
   }
 
+  /** Parámetros para la vista simple compartible (reflejan marcas y cambio de fecha). */
+  const queryCompartir = computed<Record<string, string>>(() => {
+    const q: Record<string, string> = { m: estado.marcados.join(',') }
+    if (hayCambio.value) q.i = inicioActual.value
+    return q
+  })
+  const enlace = computed(() => {
+    const p = paciente.value
+    if (!p) return ''
+    const q = queryCompartir.value
+    const params = `m=${q.m}${q.i ? `&i=${q.i}` : ''}`
+    return `${location.origin}${location.pathname}#/acompanante/${p.paciente_id}?${params}`
+  })
+
   const resumen = computed(() => {
     const p = paciente.value
     const proc = procedimiento.value
@@ -122,12 +136,13 @@ export function usePatientPlan(codigo: Ref<string>) {
       plan: plan.value,
       centro: establecimiento.nombre,
       direccion: direccion.value.legible,
+      enlace: enlace.value,
       acompanante: p.acompanante ? `${p.acompanante.nombre} (${p.acompanante.parentesco})` : undefined,
     })
   })
 
   return {
     paciente, procedimiento, estado, inicioOriginal, inicioActual, hayCambio, plan, avance, siguiente,
-    cambioDisponible, direccion, resumen, alternar, aplicarCambio, restaurar,
+    cambioDisponible, direccion, resumen, queryCompartir, alternar, aplicarCambio, restaurar,
   }
 }

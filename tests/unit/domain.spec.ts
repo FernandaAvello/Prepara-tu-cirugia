@@ -178,3 +178,14 @@ describe('integridad de datos', () => {
     expect(listaEnfermera.pacientes.some((p) => demo.has(p.paciente_id))).toBe(false)
   })
 })
+
+describe('summaryBuilder con enlace', () => {
+  it('agrega el enlace a la vista simple', () => {
+    const t = buildSummary({
+      codigo: 'PAC-061', procedimiento: 'X', inicioIso: '2027-01-12T08:30',
+      plan: plan('PROC-01', '2027-01-12T08:30'), centro: 'C', direccion: 'D',
+      enlace: 'https://ejemplo.invalid/#/acompanante/PAC-061?m=S1',
+    })
+    expect(t).toContain('Vista simple: https://ejemplo.invalid/#/acompanante/PAC-061?m=S1')
+  })
+})

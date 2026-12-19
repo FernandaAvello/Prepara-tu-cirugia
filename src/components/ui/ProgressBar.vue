@@ -1,11 +1,12 @@
 <script setup lang="ts">
-defineProps<{ hechos: number; total: number; porcentaje: number; texto: string; etiqueta: string }>()
+defineProps<{ hechos: number; total: number; porcentaje: number; texto: string; etiqueta: string; oscuro?: boolean }>()
 </script>
 
 <template>
   <div>
     <div
-      class="h-4 w-full rounded-full border-2 border-blue-700 bg-white"
+      class="h-5 w-full rounded-full border-2"
+      :class="oscuro ? 'border-white bg-sky-950/40' : 'border-sky-700 bg-white'"
       role="progressbar"
       :aria-label="etiqueta"
       aria-valuemin="0"
@@ -13,8 +14,12 @@ defineProps<{ hechos: number; total: number; porcentaje: number; texto: string; 
       :aria-valuenow="hechos"
       :aria-valuetext="texto"
     >
-      <div class="h-full rounded-full bg-blue-700 transition-[width]" :style="{ width: porcentaje + '%' }" />
+      <div
+        class="h-full rounded-full transition-[width]"
+        :class="oscuro ? 'bg-white' : 'bg-sky-700'"
+        :style="{ width: porcentaje + '%' }"
+      />
     </div>
-    <p class="mt-1.5 text-base font-semibold text-slate-900">{{ texto }}</p>
+    <p class="mt-1.5 text-lg font-bold" :class="oscuro ? 'text-white' : 'text-slate-900'">{{ texto }}</p>
   </div>
 </template>

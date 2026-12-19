@@ -33,7 +33,7 @@ const visibles = computed(() => {
 </script>
 
 <template>
-  <h1 id="vista-titulo" tabindex="-1" class="text-3xl font-bold leading-tight">Vista Enfermera</h1>
+  <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">Vista Enfermera</h1>
 
   <div class="mt-4 flex flex-col gap-4">
     <SimulatedClockControl />
@@ -48,7 +48,7 @@ const visibles = computed(() => {
     </p>
 
     <div>
-      <label for="buscar" class="block text-base font-semibold">Buscar por código o procedimiento</label>
+      <label for="buscar" class="block text-base font-bold">Buscar por código o procedimiento</label>
       <input id="buscar" v-model="busqueda" type="search" class="field mt-1" autocomplete="off" placeholder="Ej.: PAC-063" />
       <p class="mt-1 text-base text-slate-700" aria-live="polite">Mostrando {{ visibles.length }} de {{ resultados.length }} pacientes.</p>
     </div>

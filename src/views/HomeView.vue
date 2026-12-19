@@ -1,73 +1,79 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
+import CodeEntryForm from '../components/CodeEntryForm.vue'
 import IconBase from '../components/ui/IconBase.vue'
-import { buscarPaciente, getProcedimiento, pacientesDemo } from '../data'
+import { getProcedimiento, pacientesDemo } from '../data'
+import { ultimoCodigo } from '../composables/usePatientPlan'
 
 const router = useRouter()
-const codigo = ref('')
-const error = ref('')
-
-function ver() {
-  const p = buscarPaciente(codigo.value)
-  if (!p) {
-    error.value = codigo.value.trim()
-      ? `No encontramos el código «${codigo.value.trim()}». Revisa que esté escrito igual que en tu orden.`
-      : 'Escribe tu código de cirugía para ver tu plan.'
-    return
-  }
-  error.value = ''
-  router.push(`/plan/${p.paciente_id}`)
-}
+const ultimo = ultimoCodigo()
+const colores = [
+  'bg-sky-100 text-sky-900 border-sky-700',
+  'bg-teal-100 text-teal-900 border-teal-700',
+  'bg-orange-100 text-orange-900 border-orange-700',
+]
 </script>
 
 <template>
-  <h1 id="vista-titulo" tabindex="-1" class="text-3xl font-bold leading-tight text-slate-900">
-    Prepara tu cirugía paso a paso
-  </h1>
-  <p class="mt-2 text-lg text-slate-800">
-    Escribe tu código y te mostramos qué hacer, a qué hora y qué te falta.
-  </p>
-
-  <form class="card mt-6" novalidate @submit.prevent="ver">
-    <label for="codigo" class="block text-lg font-semibold">Código de cirugía</label>
-    <p id="codigo-ayuda" class="mt-1 text-base text-slate-700">Por ejemplo: PAC-061 o CIR-4821.</p>
-    <input
-      id="codigo"
-      v-model="codigo"
-      class="field mt-2"
-      type="text"
-      autocomplete="off"
-      autocapitalize="characters"
-      spellcheck="false"
-      :aria-invalid="error ? 'true' : undefined"
-      :aria-describedby="error ? 'codigo-ayuda codigo-error' : 'codigo-ayuda'"
-    />
-    <p v-if="error" id="codigo-error" role="alert" class="mt-2 flex items-start gap-2 text-base font-semibold text-red-800">
-      <IconBase name="alert" class="mt-0.5" />
-      <span class="min-w-0">{{ error }}</span>
-    </p>
-    <button type="submit" class="btn-primary mt-4 w-full">Ver mi plan</button>
-  </form>
-
-  <section class="mt-8" aria-labelledby="demo-titulo">
-    <h2 id="demo-titulo" class="text-xl font-bold">Pacientes de demostración</h2>
-    <p class="mt-1 text-base text-slate-700">Toca uno para ver su plan sin escribir nada.</p>
-    <ul class="mt-3 m-0 flex list-none flex-col gap-3 p-0">
-      <li v-for="p in pacientesDemo" :key="p.paciente_id">
-        <button type="button" class="btn-secondary w-full flex-col !items-start !text-left" @click="router.push(`/plan/${p.paciente_id}`)">
-          <span>{{ p.paciente_id }}</span>
-          <span class="text-base font-normal text-slate-800">{{ getProcedimiento(p.procedimiento_id).nombre }}</span>
-        </button>
-      </li>
-    </ul>
+  <section class="flex flex-col items-center gap-3 text-center">
+    <svg class="h-28 w-auto" viewBox="0 0 160 112" aria-hidden="true" focusable="false">
+      <circle cx="80" cy="56" r="52" fill="#bae6fd" />
+      <circle cx="26" cy="24" r="8" fill="#99f6e4" />
+      <circle cx="140" cy="86" r="10" fill="#fed7aa" />
+      <rect x="40" y="22" width="80" height="72" rx="12" fill="#fff" stroke="#1d4ed8" stroke-width="4" />
+      <rect x="40" y="22" width="80" height="20" rx="12" fill="#1d4ed8" />
+      <rect x="56" y="14" width="8" height="16" rx="4" fill="#0f766e" />
+      <rect x="96" y="14" width="8" height="16" rx="4" fill="#0f766e" />
+      <path d="m56 66 12 12 22-24" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M96 62h12M96 78h12" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
+    </svg>
+    <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">
+      Tu cirugía, paso a paso
+    </h1>
+    <p class="text-xl text-slate-800">Te decimos qué hacer, a qué hora y qué te falta. Sin complicaciones.</p>
   </section>
 
-  <section class="mt-8" aria-labelledby="enf-titulo">
-    <h2 id="enf-titulo" class="text-xl font-bold">¿Eres del equipo de enfermería?</h2>
-    <RouterLink to="/enfermera" class="btn-secondary mt-3 w-full">
-      <IconBase name="pulse" />
-      <span>Ir a la vista Enfermera</span>
+  <div class="mt-6 flex flex-col gap-6">
+    <CodeEntryForm />
+
+    <RouterLink
+      v-if="ultimo"
+      :to="`/plan/${ultimo}`"
+      class="btn-secondary w-full !min-h-16 text-xl"
+    >
+      <IconBase name="clipboard" />
+      <span>Continuar con {{ ultimo }}</span>
     </RouterLink>
-  </section>
+
+    <section aria-labelledby="demo-titulo" class="rounded-2xl bg-white/70 p-4">
+      <h2 id="demo-titulo" class="text-2xl font-bold text-slate-900">¿Solo quieres probar?</h2>
+      <p class="mt-1 text-lg text-slate-800">Toca un paciente de ejemplo.</p>
+      <ul class="m-0 mt-3 flex list-none flex-col gap-3 p-0">
+        <li v-for="(p, idx) in pacientesDemo" :key="p.paciente_id">
+          <button
+            type="button"
+            class="flex min-h-16 w-full min-w-0 items-center gap-3 rounded-xl border-2 bg-white px-3 py-2.5 text-left shadow-sm hover:bg-sky-50"
+            :class="colores[idx % colores.length].split(' ')[2]"
+            @click="router.push(`/plan/${p.paciente_id}`)"
+          >
+            <span class="grid size-12 shrink-0 place-items-center rounded-full" :class="colores[idx % colores.length]">
+              <IconBase name="users" />
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xl font-bold text-slate-900">{{ p.paciente_id }}</span>
+              <span class="block text-lg text-slate-800">{{ getProcedimiento(p.procedimiento_id).nombre }}</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="enf-titulo" class="rounded-2xl border-2 border-teal-700 bg-teal-50 p-4">
+      <h2 id="enf-titulo" class="text-2xl font-bold text-teal-900">¿Eres del equipo de enfermería?</h2>
+      <RouterLink to="/enfermera" class="btn mt-3 w-full border-teal-700 bg-teal-700 text-white hover:bg-teal-800">
+        <IconBase name="pulse" />
+        <span>Ver quién necesita ayuda</span>
+      </RouterLink>
+    </section>
+  </div>
 </template>
