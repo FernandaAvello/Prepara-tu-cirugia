@@ -3,7 +3,10 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
 
+// En GitHub Pages el sitio vive en /<repositorio>/; el flujo de despliegue define BASE_PATH.
+// Sin la variable (desarrollo y pruebas locales) la base es la raíz.
 export default defineConfig({
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     vue(),
     tailwindcss(),
