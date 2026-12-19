@@ -25,6 +25,7 @@ Ruta rápida: en **Inicio**, tocar «PAC-061» (CA1–CA3), luego **Enfermera** 
 | Paciente: ver ahora mismo lo siguiente | Tarjeta azul «Tu próximo paso» arriba de todo, con hora, avance y botón **Escuchar este paso** | R2 en `patient.spec.ts` |
 | Paciente: marcar lo que ya hice | Botón grande **«Ya lo cumplí»** en cada paso (pasa a «Completado» en verde) y también en «Tu próximo paso» | `historias.spec.ts`, CA5 |
 | Acompañante: compartir o ver una vista simple | **Copiar resumen**, **Compartir…** (si el dispositivo lo permite) y **Vista simple para acompañante** (`#/acompanante/PAC-061?m=S1,S2&i=…`): letra grande, solo lectura, con las marcas y la fecha del enlace | `historias.spec.ts` |
+| Paciente: llevarme el plan | Tarjeta **Llévate tu plan**: **Agregar a mi calendario** (archivo `.ics` con un recordatorio por paso pendiente) e **Imprimir mi lista de pasos** (hoja propia con *Pendientes* y *Listos*) | `preferencias.spec.ts` |
 | Paciente: ver qué instrucciones cambiaron | Aviso «La fecha de tu cirugía cambió» con la lista «Qué instrucciones cambiaron» y Antes/Nuevo en cada paso | CA3, `historias.spec.ts` |
 | Enfermera: quién tiene pasos críticos sin marcar a menos de 24 h | **Enfermera**: «3 pacientes necesitan ayuda», pasos críticos faltantes y «Llamar acompañante» (simulado) | CA7 |
 
@@ -45,7 +46,12 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 - **Triage literal según la regla**: `0 < horas < 24` y algún paso crítico sin marcar, aunque ese paso aún no venza. En la tarjeta se informa si ya venció.
 - **La lista de Enfermera no incluye a los 3 pacientes demo**, para que el caso CA7 dé exactamente PAC-063, PAC-067 y PAC-070.
 - **Norma Técnica N°231**: los CSV oficiales se leen tal cual (`?raw`) y se usan para la dirección, la especialidad y el rótulo «Número de Historia Clínica». Los códigos quedan en un `<details>` «Detalles técnicos».
-- **Pensado para personas mayores**: botones de al menos 48 px (se comprueba en un test), letra base de 16 px con **selector de tamaño (A− / A+ hasta 150 %)** que se recuerda, **lectura en voz alta** del próximo paso (Web Speech, si el navegador tiene voz en español), instrucciones explícitas («toca Ya lo cumplí»), texto en frases cortas y color con significado (azul = hacer, naranja = no hacer, verde = hecho, rojo = crítico, ámbar = cambió) **siempre acompañado de icono y texto**.
+- **Pensado para personas mayores**: botones de al menos 48 px (se comprueba en un test), letra base de 16 px con **selector de tamaño (A− / A+ hasta 150 %)** que se recuerda, botón de **alto contraste**, instrucciones explícitas («toca Ya lo cumplí»), texto en frases cortas y color con significado (azul = hacer o llevar, rojo = evitar y paso crítico, verde = hecho, ámbar = cambió) **siempre acompañado de icono y texto**.
+- **Lectura en voz alta sin ajustes**: «Escuchar este paso» usa la voz del dispositivo, pero **elige sola la mejor voz en español** (`src/domain/voiceSelector.ts`: prefiere es-CL, luego es-419/es-MX/es-US y luego es-ES, y dentro de cada grupo las voces «Natural», «Online», «Neural» o «Premium» sobre las básicas). Antes de leer, el texto se prepara (`src/domain/speechText.ts`): las horas pasan a palabras («00:30» → «las doce y media de la noche»), se expanden `h`, `min`, `%` y `N°`, y se lee **frase por frase**, lo que mejora el ritmo y evita el corte de Chrome en textos largos. La velocidad es pausada y fija. Un panel de voz con selector y velocidad se probó y se quitó: era un control más que distraía y la voz elegida automáticamente basta. Solo suena un texto a la vez y la lectura se corta al cambiar de vista o al ocultar la pestaña.
+- **Alto contraste**: botón en la cabecera (`aria-pressed`, se recuerda). Parte activado si el sistema pide más contraste (`prefers-contrast: more`) y la persona puede apagarlo. Cambia las variables de color del tema, así que ninguna utilidad queda a medias; los estados siguen sin depender solo del color.
+- **Recordatorios en el calendario (`.ics`)**: `src/domain/icsBuilder.ts` es una función pura. Las horas van **sin zona horaria** («flotantes»): 00:30 se ve como 00:30 en cualquier equipo, igual que en la guía. Cada paso lleva una alarma 30 minutos antes, que sí avisa con la app cerrada. Solo se exportan los pasos pendientes y, tras un cambio de fecha, salen las horas recalculadas.
+- **Impresión como lista, no como pantalla**: al imprimir se oculta la app y sale una hoja propia (`PrintPlan.vue`) con título, fecha de cirugía, **Pendientes (n)** y **Listos (n)**, casillas vacías o marcadas, hora exacta, pasos críticos con texto de advertencia y, si la fecha cambió, Antes y Nuevo. Es blanco y negro, usa letra grande en `pt` (no depende del zoom de pantalla), evita cortar un paso entre páginas y conserva el aviso de datos ficticios.
+- **Pocas cajas**: el recuadro se reserva para lo que importa: el próximo paso, el aviso de cambio de fecha, las alertas y los controles. Los pasos son tarjetas con fondo suave y borde de 1 px (azul, rojo o verde claro) y el tipo de paso siempre se dice con icono y texto; «Llévate tu plan» y «Para tu acompañante» llevan un borde fino; el resto (datos del paciente, centro, ayuda) es texto separado por espacio.
 - **Etiquetas sin ruido**: en vez de poner chips para todo, cada dato se dice una vez, con la señal más fuerte, y solo si se sale de lo normal. El tipo del dato (`hacer` / `no hacer` / `llevar`) es una categoría interna y **se traduce** a lenguaje del paciente en el encabezado (`Paso 4 de 7 · Qué evitar`; ver `src/domain/tipoPaso.ts`) junto al icono de color; **Crítico** es un aviso rojo que explica por qué importa; **Completado** lo dice el botón verde; **Fecha cambiada** es el título del bloque Antes / Nuevo. «Pendiente» no se etiqueta (es el estado normal y el botón «Ya lo cumplí» ya lo dice). Los chips quedan solo donde son el estado principal: **Necesita ayuda / Al día** en Enfermera.
 - **Accesibilidad**: elementos nativos, foco `:focus-visible` de 3 px, enlace «Saltar al contenido», foco al título al cambiar de vista, `aria-live` al marcar pasos/copiar/cambiar fecha, estados siempre con icono + texto + borde, `scroll-padding` para que la barra inferior no tape el foco.
 
@@ -57,16 +63,20 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | Bottom sheet / modal para simular y copiar | Riesgo de trampas de foco; `<details>` nativo es accesible por defecto. |
 | History mode del router | Exige configurar el servidor; hash history funciona offline y en cualquier hosting estático. |
 | Tailwind v3 | La guía usa `outline-3`, que solo existe en v4. |
+| Voz neuronal en la nube | Rompe R8 (sin backend), la privacidad y el modo sin conexión. |
+| Audios neuronales pregrabados o un modelo de voz en el navegador (WASM) | Dan una voz más pareja, pero suman decenas de MB a la PWA, las horas dinámicas no se pueden pregrabar y no existe una voz es-CL. Se prefirió elegir la mejor voz instalada. |
+| Notificaciones locales | Sin servidor solo avisan con la app abierta y la API de notificaciones programadas ya no existe en Chrome: darían una falsa sensación de recordatorio. Las alarmas del `.ics` sí funcionan con la app cerrada. |
+| Imprimir la pantalla con estilos de impresión | Salía la vista de la app en gigante. Se reemplazó por una hoja propia con la lista de pasos. |
 
 ## Resultados de pruebas (ejecuciones reales)
 
 | Prueba | Resultado |
 |---|---|
 | `vue-tsc` (TypeScript estricto) | sin errores |
-| Vitest | **46 / 46** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos y **contraste de la paleta**) |
-| Playwright (Chromium) | **59 / 59** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión). Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
-| axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha y paneles abiertos |
-| Lighthouse 13.9 (móvil, build servido) | Accesibilidad **100** en Mi plan, Centro y Enfermera y **96** en Inicio; Buenas prácticas **100** en las cuatro |
+| Vitest | **76 / 76** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos, **contraste de la paleta**, texto para voz y elección de voz, y generador de `.ics`) |
+| Playwright (Chromium) | **83 / 83** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión, lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión). Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
+| axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha, paneles abiertos y **con alto contraste activado** |
+| Lighthouse 13.9 (móvil, build servido) | Accesibilidad **100** en Mi plan, Centro y Enfermera y **96** en Inicio; Buenas prácticas **100** en las cuatro. *Medición anterior al último rediseño de tarjetas; se vuelve a medir antes de la entrega.* |
 
 | Criterio | Cómo se verifica |
 |---|---|
@@ -83,7 +93,9 @@ En Inicio, Lighthouse marca solo la auditoría `target-size`: en su emulación (
 ### Límites conocidos
 - El 200 % se simula con `font-size: 200 %` en la raíz (todo está en `rem`), no con el zoom real de cada dispositivo.
 - Con texto al 200 % en 360 px el texto es muy grande (36 px) y las palabras largas («medicamento») pueden partirse en dos líneas dentro de las tarjetas; nada se corta ni obliga a desplazarse de lado.
-- La lectura en voz alta depende de que el dispositivo tenga una voz en español; si no, el botón no aparece.
+- La lectura en voz alta depende de las voces que tenga el dispositivo: si no hay ninguna en español, el botón no aparece, y la calidad cambia según el equipo (en Edge y Chrome suelen existir voces «Natural» u «Online» mucho mejores que las básicas). Las pruebas usan una voz simulada; el sonido real se revisó a mano.
+- El `.ics` usa horas sin zona horaria: el calendario las muestra tal cual, pero si la persona viaja a otra zona el recordatorio no se mueve.
+- El diálogo de impresión lo abre el navegador; las pruebas verifican la hoja con el medio de impresión emulado y un PDF generado, no una impresora real.
 - El enlace de la vista simple lleva las marcas y la fecha en la URL (no hay backend para sincronizar), así que muestra una «foto» del plan al momento de compartir.
 - En la lista de Enfermera no hay nombres de paciente ni de acompañante en los datos, por lo que el buscador usa código y procedimiento, y «Llamar acompañante» es solo una simulación.
 
@@ -96,11 +108,11 @@ Se adoptó `docs/gu_a_de_dise_o_y_accesibilidad_color_y_tipograf_a.md`: fuente *
 | Tamaño base | `html { font-size: 100% }`, no 16 px: respeta la letra que la persona configuró en su navegador. Cuerpo a 1,125 rem |
 | Espaciado | En **px**, no `rem`: con texto al 200 % solo crece la letra; si los márgenes también se duplican, en 360 px la columna de texto queda de ~40 px y se parten las palabras |
 | Foco | **Dos tonos**: anillo blanco + contorno azul `#1d4ed8`. Con solo azul, el foco no se ve sobre un relleno `sky-700` (contraste 1,13:1) |
-| Bordes | Tarjetas `slate-300` (decorativo). **Campos, casillas y botones ≥ 3:1** (WCAG 1.4.11) |
+| Bordes | Tarjetas con borde fino y suave (decorativo; el contenido ya se separa por espacio y títulos). **Campos, casillas y botones ≥ 3:1** (WCAG 1.4.11) |
 | Texto mínimo | 16 px, también en badges y avisos (la guía permitía 14 px) |
 | Colores | Sólidos, sin degradados, para poder medir el contraste. Textos de estado en tonos 800/900 (todos ≥ 4,5:1, probado en `contraste.spec.ts`) |
 | Vocabulario | Se mantienen **Antes / Nuevo** y **Completado** del SPEC y CA3 (la guía decía «Ahora» y «Listo») |
-| Alto contraste | Soporte de `prefers-contrast: more` y `forced-colors` en lugar de «evitar blanco puro», que solo aplica a modo oscuro |
+| Alto contraste | Botón propio que oscurece el tema, activado por defecto con `prefers-contrast: more`, más soporte de `forced-colors`, en lugar de «evitar blanco puro», que solo aplica a modo oscuro |
 | Barra inferior | Con letra ampliada (> 17 px por rem) pasa a **2 columnas** para que ninguna etiqueta se parta; se comprueba en normal, A+ al 150 % y 200 % |
 
 ## Capturas
