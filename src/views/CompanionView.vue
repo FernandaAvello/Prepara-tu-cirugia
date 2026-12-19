@@ -88,12 +88,12 @@ const resumen = computed(() => {
 
       <section aria-labelledby="lista-titulo">
         <h2 id="lista-titulo" class="text-3xl font-bold text-sky-900">Todos los pasos</h2>
-        <ol class="m-0 mt-4 flex list-none flex-col gap-6 p-0">
+        <ol class="m-0 mt-4 flex list-none flex-col gap-4 p-0">
           <li
             v-for="p in plan"
             :key="p.id"
-            class="min-w-0 border-l-[6px] pl-4"
-            :class="p.completado ? 'border-green-700' : 'border-slate-700'"
+            class="min-w-0 rounded-2xl p-4"
+            :class="p.completado ? 'bg-green-50' : 'bg-sky-50'"
           >
             <p class="flex items-start gap-2 text-xl font-bold text-slate-900">
               <IconBase :name="p.completado ? 'check-circle' : 'clock'" class="mt-0.5" :class="p.completado ? 'text-green-700' : 'text-slate-700'" />

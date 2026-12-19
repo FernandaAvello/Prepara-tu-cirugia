@@ -43,7 +43,7 @@ function descargarCalendario() {
 </script>
 
 <template>
-  <section class="border-t-2 border-slate-300 pt-5 print:hidden" aria-labelledby="exportar-titulo">
+  <section class="rounded-2xl border border-slate-300 bg-white p-4 print:hidden" aria-labelledby="exportar-titulo">
     <h2 id="exportar-titulo" class="flex items-start gap-2 text-2xl font-bold text-sky-900">
       <IconBase name="calendar" class="mt-1" />
       <span class="min-w-0">Llévate tu plan</span>

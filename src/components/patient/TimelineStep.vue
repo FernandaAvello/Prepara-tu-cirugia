@@ -11,18 +11,18 @@ defineEmits<{ cambiar: [id: string, marcado: boolean] }>()
 
 
 const tema = computed(() => {
-  if (props.paso.completado) return { borde: 'border-green-700', texto: 'text-green-900', icono: 'check-circle' as IconName }
+  if (props.paso.completado) return { fondo: 'bg-green-50', texto: 'text-green-900', icono: 'check-circle' as IconName }
   switch (props.paso.tipo) {
-    case 'no hacer': return { borde: 'border-red-700', texto: 'text-red-900', icono: 'ban' as IconName }
-    case 'llevar': return { borde: 'border-sky-700', texto: 'text-sky-900', icono: 'bag' as IconName }
-    default: return { borde: 'border-sky-700', texto: 'text-sky-900', icono: 'arrow-right' as IconName }
+    case 'no hacer': return { fondo: 'bg-red-50', texto: 'text-red-900', icono: 'ban' as IconName }
+    case 'llevar': return { fondo: 'bg-sky-50', texto: 'text-sky-900', icono: 'bag' as IconName }
+    default: return { fondo: 'bg-sky-50', texto: 'text-sky-900', icono: 'arrow-right' as IconName }
   }
 })
 </script>
 
 <template>
-  <!-- Sin tarjeta: la barra lateral (con icono y etiqueta de texto) agrupa cada paso. -->
-  <li class="min-w-0 border-l-[6px] pl-4" :class="tema.borde" :data-paso="paso.id">
+  <!-- Tarjeta sin borde: un fondo suave agrupa el paso; el tipo se dice con icono y texto. -->
+  <li class="min-w-0 rounded-2xl p-4" :class="tema.fondo" :data-paso="paso.id">
     <div class="flex min-w-0 items-start gap-3">
       <IconBase :name="tema.icono" class="mt-1 !size-7" :class="tema.texto" />
       <div class="min-w-0">

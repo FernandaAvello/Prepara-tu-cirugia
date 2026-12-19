@@ -98,7 +98,7 @@ function onRestaurar() {
         <p class="mt-2 text-lg text-slate-800">
           Cuando termines un paso, toca <strong>«Ya lo cumplí»</strong> en ese paso.
         </p>
-        <ol class="m-0 mt-5 flex list-none flex-col gap-7 p-0">
+        <ol class="m-0 mt-4 flex list-none flex-col gap-4 p-0">
           <TimelineStep v-for="(p, idx) in plan" :key="p.id" :paso="p" :numero="idx + 1" :total="plan.length" @cambiar="onCambiar" />
         </ol>
       </section>
