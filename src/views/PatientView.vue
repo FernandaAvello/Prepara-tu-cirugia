@@ -6,6 +6,7 @@ import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import TimelineStep from '../components/patient/TimelineStep.vue'
 import SimulationPanel from '../components/patient/SimulationPanel.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
+import PlanExport from '../components/patient/PlanExport.vue'
 import VoicePrefs from '../components/ui/VoicePrefs.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
 import IconBase from '../components/ui/IconBase.vue'
@@ -103,6 +104,7 @@ function onRestaurar() {
         </ol>
       </section>
 
+      <PlanExport :plan="plan" :codigo="paciente.paciente_id" :procedimiento="procedimiento.nombre" />
       <ShareSummary
         :texto="resumen"
         :vista-simple="{ name: 'acompanante', params: { codigo: paciente.paciente_id }, query: queryCompartir }"

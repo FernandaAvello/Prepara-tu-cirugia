@@ -88,6 +88,49 @@
   }
 }
 
+/* Alto contraste (botón de la cabecera o prefers-contrast: more). Se cambian los colores del
+   tema: todas las utilidades de Tailwind los leen, así que nada queda a medias. Va fuera de
+   @layer para ganarle al tema. Los estados siguen sin depender solo del color (icono + texto). */
+html.alto-contraste {
+  --color-sky-700: #082f49;
+  --color-sky-800: #041c2c;
+  --color-sky-900: #000;
+  --color-sky-950: #000;
+  --color-slate-300: #000;
+  --color-slate-400: #000;
+  --color-slate-500: #000;
+  --color-slate-700: #000;
+  --color-slate-800: #000;
+  --color-slate-900: #000;
+  --color-green-700: #14532d;
+  --color-green-800: #052e16;
+  --color-green-900: #052e16;
+  --color-red-700: #7f1d1d;
+  --color-red-800: #450a0a;
+  --color-red-900: #450a0a;
+  --color-amber-700: #78350f;
+  --color-amber-900: #451a03;
+}
+html.alto-contraste a:not([class*='btn']) {
+  text-decoration: underline;
+}
+
+/* Impresión en letra grande: blanco y negro, sin controles, sin cortar pasos a la mitad. */
+@media print {
+  html { font-size: 150% !important; }
+  *, *::before, *::after {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  [class*='border'] { border-color: #000 !important; }
+  /* El relleno de la barra de avance es lo único que debe salir en negro sólido. */
+  [role='progressbar'] > div { background: #000 !important; }
+  main { max-width: none !important; }
+  li, section, details { break-inside: avoid; }
+}
+
 /* Las tarjetas llevan borde slate-300: es decorativo (el contenido ya está separado por
    espacio y títulos). Los CONTROLES (campos, casillas, botones) usan bordes ≥ 3:1. */
 @utility card {

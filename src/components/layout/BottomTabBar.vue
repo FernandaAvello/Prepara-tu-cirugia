@@ -23,7 +23,7 @@ const tabs = computed<Tab[]>(() => {
 </script>
 
 <template>
-  <nav aria-label="Navegación principal" class="sticky bottom-0 z-10 border-t-2 border-sky-700 bg-white shadow-[0_-4px_12px_rgba(30,64,175,0.15)]">
+  <nav aria-label="Navegación principal" class="sticky bottom-0 z-10 print:hidden border-t-2 border-sky-700 bg-white shadow-[0_-4px_12px_rgba(30,64,175,0.15)]">
     <ul class="m-0 flex list-none flex-wrap p-0 grande:grid grande:grid-cols-2">
       <li v-for="t in tabs" :key="t.to" class="flex grow basis-0 [min-width:min(100%,max-content)] grande:basis-auto grande:min-w-0">
         <RouterLink v-slot="{ href, navigate }" :to="t.to" custom>

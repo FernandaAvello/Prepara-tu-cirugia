@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 /** Tamaño de letra elegido por la persona (porcentaje del tamaño base del navegador). */
 const NIVELES = [100, 115, 130, 150] as const
 const KEY = 'rc:letra'
+const KEY_CONTRASTE = 'rc:contraste'
 
 function leer(): number {
   try {
@@ -13,10 +14,27 @@ function leer(): number {
   }
 }
 
+/**
+ * Alto contraste: si la persona ya eligió, se respeta su elección; si no, se parte de lo que
+ * pide su sistema (prefers-contrast: more).
+ */
+function leerContraste(): boolean {
+  try {
+    const guardado = localStorage.getItem(KEY_CONTRASTE)
+    if (guardado === '1') return true
+    if (guardado === '0') return false
+  } catch {
+    /* sin almacenamiento */
+  }
+  return typeof matchMedia === 'function' && matchMedia('(prefers-contrast: more)').matches
+}
+
 const nivel = ref(leer())
+const altoContraste = ref(leerContraste())
 
 function aplicar() {
   document.documentElement.style.fontSize = `${NIVELES[nivel.value]}%`
+  document.documentElement.classList.toggle('alto-contraste', altoContraste.value)
   try {
     localStorage.setItem(KEY, String(nivel.value))
   } catch {
@@ -50,12 +68,22 @@ export function useDisplayPrefs() {
     porcentaje: computed(() => NIVELES[nivel.value]),
     puedeMas: computed(() => nivel.value < NIVELES.length - 1),
     puedeMenos: computed(() => nivel.value > 0),
+    altoContraste: computed(() => altoContraste.value),
     mas() {
       if (nivel.value < NIVELES.length - 1) nivel.value++
       aplicar()
     },
     menos() {
       if (nivel.value > 0) nivel.value--
+      aplicar()
+    },
+    alternarContraste() {
+      altoContraste.value = !altoContraste.value
+      try {
+        localStorage.setItem(KEY_CONTRASTE, altoContraste.value ? '1' : '0')
+      } catch {
+        /* sin almacenamiento */
+      }
       aplicar()
     },
   }

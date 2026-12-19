@@ -12,7 +12,7 @@ function alCambiarVoz(e: Event) {
 </script>
 
 <template>
-  <details v-if="soportado" class="rounded-2xl border-2 border-sky-700 bg-white shadow-md" @toggle="detener()">
+  <details v-if="soportado" class="rounded-2xl border-2 border-sky-700 bg-white shadow-md print:hidden" @toggle="detener()">
     <summary class="flex min-h-12 cursor-pointer flex-wrap items-center gap-2 px-4 py-2.5 text-lg font-bold text-sky-900">
       <IconBase name="volume" />
       <span class="min-w-0">Voz de lectura</span>

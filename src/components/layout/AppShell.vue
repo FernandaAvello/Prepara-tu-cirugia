@@ -31,6 +31,11 @@ watch(
   },
 )
 
+function cambiarContraste() {
+  letra.alternarContraste()
+  announce(letra.altoContraste.value ? 'Alto contraste activado.' : 'Alto contraste desactivado.')
+}
+
 function cambiarLetra(dir: 1 | -1) {
   if (dir === 1) letra.mas()
   else letra.menos()
@@ -48,7 +53,7 @@ function cambiarLetra(dir: 1 | -1) {
       Saltar al contenido
     </a>
 
-    <header class="bg-sky-700 text-white">
+    <header class="bg-sky-700 text-white print:hidden">
       <div class="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
         <RouterLink to="/" class="flex min-h-12 min-w-0 items-center gap-3 text-xl font-bold leading-tight text-white no-underline">
           <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-sky-700 shadow">
@@ -75,6 +80,16 @@ function cambiarLetra(dir: 1 | -1) {
           >
             <span aria-hidden="true">A+</span>
             <span class="sr-only">Letra más grande</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-lg border-2 border-white px-3 text-lg font-bold"
+            :class="letra.altoContraste.value ? 'bg-white text-sky-900' : 'bg-white/10 text-white hover:bg-white/25'"
+            :aria-pressed="letra.altoContraste.value"
+            @click="cambiarContraste"
+          >
+            <IconBase name="contrast" />
+            <span class="sr-only">Alto contraste</span>
           </button>
         </div>
       </div>
