@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import IconBase from '../components/ui/IconBase.vue'
-import { ayuda, AVISO_FICTICIO } from '../data'
+import { ayuda } from '../data'
 </script>
 
 <template>
@@ -11,11 +11,6 @@ import { ayuda, AVISO_FICTICIO } from '../data'
   </RouterLink>
   <h1 id="vista-titulo" tabindex="-1" class="mt-1 text-4xl font-bold leading-tight text-sky-900">Preguntas y palabras</h1>
   <p class="mt-2 text-xl text-slate-800">Respuestas cortas a dudas comunes y el significado de palabras de salud.</p>
-
-  <p class="mt-4 flex items-start gap-2 rounded-xl border-2 border-amber-700 bg-amber-50 p-3 text-base text-amber-900" role="note">
-    <IconBase name="info" class="mt-0.5" />
-    <span class="min-w-0">{{ AVISO_FICTICIO }}</span>
-  </p>
 
   <section class="mt-6" aria-labelledby="faq-titulo">
     <h2 id="faq-titulo" class="text-3xl font-bold text-sky-900">Preguntas frecuentes</h2>
