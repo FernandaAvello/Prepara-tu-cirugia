@@ -67,6 +67,7 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | Voz neuronal en la nube | Rompe R8 (sin backend), la privacidad y el modo sin conexión. |
 | Audios neuronales pregrabados o un modelo de voz en el navegador (WASM) | Dan una voz más pareja, pero suman decenas de MB a la PWA, las horas dinámicas no se pueden pregrabar y no existe una voz es-CL. Se prefirió elegir la mejor voz instalada. |
 | Notificaciones locales | Sin servidor solo avisan con la app abierta y la API de notificaciones programadas ya no existe en Chrome: darían una falsa sensación de recordatorio. Las alarmas del `.ics` sí funcionan con la app cerrada. |
+| Lista «Qué llevar» aparte | Repetía los pasos de tipo «llevar» que ya están en el plan, con las mismas marcas: era un segundo control para lo mismo. Se quitó. |
 | Imprimir la pantalla con estilos de impresión | Salía la vista de la app en gigante. Se reemplazó por una hoja propia con la lista de pasos. |
 
 ## Resultados de pruebas (ejecuciones reales)
@@ -116,6 +117,21 @@ Se adoptó `docs/gu_a_de_dise_o_y_accesibilidad_color_y_tipograf_a.md`: fuente *
 
 ## Capturas
 En `docs/capturas/`: móvil 360 px, móvil 360 px con texto al 200 % y escritorio, de cada vista (inicio, plan, acompañante, centro, ayuda y enfermera), más el plan con cambio de fecha.
+
+## Proceso
+El trabajo se hizo por fases, con un commit verificado por cada una (tipos, dominio y pruebas en verde antes de pasar a la interfaz):
+
+| Fase | Qué se hizo | Cómo se comprobó |
+|---|---|---|
+| 1. Lógica pura | Tipos fieles a los JSON y funciones puras en `src/domain/`: fechas, comparación Antes/Nuevo, triage de 24 h y decodificador N°231 | Vitest con `ejemplos_aceptacion.json` (CA1, CA2, CA3, CA7) |
+| 2. Base visual y PWA | Tailwind con foco visible, service worker, estructura de la app y estado guardado en el dispositivo | Carga sin conexión |
+| 3. Vistas | Inicio, Mi plan, Centro y Enfermera | Revisión manual a 360 px |
+| 4. QA y accesibilidad | CA1–CA7 como pruebas de Playwright, axe en cada vista y corrección de hallazgos | Playwright + axe |
+| 5. Mejoras | Lectura en voz alta, alto contraste, calendario e impresión, rediseño visual, vista de acompañante y página de preguntas y glosario | Una prueba por función |
+| 6. Calidad | Cambio de hora de Chile con reloj fijo y varias zonas del equipo, prueba sin conexión de lo nuevo, revisión de privacidad y Lighthouse | Vitest, Playwright y Lighthouse |
+| 7. Entrega | README, capturas y revisión final | `npm test`, `npm run test:e2e`, `npm run build` |
+
+Algunas cosas se probaron y se descartaron (el panel de ajustes de voz, las notificaciones locales y una lista «Qué llevar» aparte); los motivos están en «Decisiones de diseño» y «Alternativas descartadas». Las pruebas no se debilitaron para hacerlas pasar: cuando una falló, se corrigió la app.
 
 ## Uso de IA
 Se trabajó con **Spec-Driven Development** y Claude Code: primero se leyeron las especificaciones y los datos reales, se escribió un plan y se implementó en el orden tipos → dominio + pruebas → UI → Playwright/axe → PWA → documentación. La IA escribió el código; los criterios de aceptación, las capturas y los resultados de este documento provienen de ejecuciones reales.
