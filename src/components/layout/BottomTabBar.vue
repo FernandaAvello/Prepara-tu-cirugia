@@ -29,7 +29,7 @@ const tabs = computed<Tab[]>(() => {
           <a
             :href="href"
             :aria-current="t.activo ? 'page' : undefined"
-            class="flex min-h-14 min-w-0 grow items-center justify-center gap-2 px-2 py-2 text-center text-base font-semibold"
+            class="flex min-h-14 min-w-0 grow flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-sm font-semibold"
             :class="t.activo ? 'bg-blue-700 text-white' : 'bg-white text-blue-900 hover:bg-blue-50'"
             @click="navigate"
           >

@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "shots": "playwright test tests/e2e/screenshots.spec.ts"
+    "shots": "cross-env SHOTS=1 playwright test tests/e2e/screenshots.spec.ts"
   },
   "dependencies": {
     "vue": "^3.5.47",
@@ -23,6 +23,7 @@
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",
+    "cross-env": "^10.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "vite": "^8.4.3",
