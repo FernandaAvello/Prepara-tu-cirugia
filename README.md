@@ -26,6 +26,8 @@ Ruta rápida: en **Inicio**, tocar «PAC-061» (CA1–CA3), luego **Enfermera** 
 | Paciente: marcar lo que ya hice | Botón grande **«Ya lo cumplí»** en cada paso (pasa a «Completado» en verde) y también en «Tu próximo paso» | `historias.spec.ts`, CA5 |
 | Acompañante: compartir o ver una vista simple | **Copiar resumen**, **Compartir…** (si el dispositivo lo permite) y **Vista simple para acompañante** (`#/acompanante/PAC-061?m=S1,S2&i=…`): letra grande, solo lectura, con las marcas y la fecha del enlace | `historias.spec.ts` |
 | Paciente: llevarme el plan | Tarjeta **Llévate tu plan**: **Agregar a mi calendario** (archivo `.ics` con un recordatorio por paso pendiente) e **Imprimir mi lista de pasos** (hoja propia con *Pendientes* y *Listos*) | `preferencias.spec.ts` |
+| Paciente: saber qué llevar | Sección **Qué llevar** en Mi plan y en la vista de acompañante: usa los pasos de tipo «llevar», con casilla y «2 de 3 listos». Comparte la marca con el paso, así el avance no se cuenta doble | `faseD.spec.ts`, `queLlevar.spec.ts` |
+| Paciente o acompañante: resolver dudas | Página **Preguntas y palabras** (`#/ayuda`): preguntas frecuentes y glosario de términos de salud (R4), más «Cómo puedes ayudar» para el acompañante. Textos en `src/data/ayuda.json` | `faseD.spec.ts` |
 | Paciente: ver qué instrucciones cambiaron | Aviso «La fecha de tu cirugía cambió» con la lista «Qué instrucciones cambiaron» y Antes/Nuevo en cada paso | CA3, `historias.spec.ts` |
 | Enfermera: quién tiene pasos críticos sin marcar a menos de 24 h | **Enfermera**: «3 pacientes necesitan ayuda», pasos críticos faltantes y «Llamar acompañante» (simulado) | CA7 |
 
@@ -73,8 +75,8 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | Prueba | Resultado |
 |---|---|
 | `vue-tsc` (TypeScript estricto) | sin errores |
-| Vitest | **106 / 106** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, **cambio de hora de Chile con reloj fijo y 5 zonas horarias del equipo**, N°231, integridad de datos, **contraste de la paleta**, texto para voz y elección de voz, y generador de `.ics`) |
-| Playwright (Chromium) | **84 / 84** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión (también voz, alto contraste, calendario e impresión), lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión). Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
+| Vitest | **112 / 112** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, **cambio de hora de Chile con reloj fijo y 5 zonas horarias del equipo**, N°231, integridad de datos, **contraste de la paleta**, texto para voz y elección de voz, y generador de `.ics`) |
+| Playwright (Chromium) | **92 / 92** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión (también voz, alto contraste, calendario e impresión), lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión, «Qué llevar» y ayuda. Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
 | axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha, paneles abiertos y **con alto contraste activado** |
 | Lighthouse 13.9 (móvil, build servido, tras el último rediseño) | Accesibilidad **100**, Buenas prácticas **100** y Rendimiento **99–100** en las 4 vistas; SEO 91 (solo falta `robots.txt`, que no aplica a una demo) |
 

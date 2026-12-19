@@ -68,6 +68,14 @@ const colores = [
       </ul>
     </section>
 
+    <section aria-labelledby="ayuda-titulo" class="border-t-2 border-slate-300 pt-5">
+      <h2 id="ayuda-titulo" class="text-2xl font-bold text-sky-900">¿Tienes dudas?</h2>
+      <RouterLink to="/ayuda" class="btn-secondary mt-3 w-full">
+        <IconBase name="info" />
+        <span>Preguntas y palabras de salud</span>
+      </RouterLink>
+    </section>
+
     <section aria-labelledby="enf-titulo" class="border-t-2 border-slate-300 pt-5">
       <h2 id="enf-titulo" class="text-2xl font-bold text-sky-900">¿Eres del equipo de enfermería?</h2>
       <RouterLink to="/enfermera" class="btn-secondary mt-3 w-full">

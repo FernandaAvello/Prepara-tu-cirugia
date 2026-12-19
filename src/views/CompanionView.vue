@@ -4,6 +4,7 @@ import { useRoute, RouterLink } from 'vue-router'
 import HeroNextStep from '../components/patient/HeroNextStep.vue'
 import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
+import PackingList from '../components/patient/PackingList.vue'
 import StepNotes from '../components/patient/StepNotes.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
@@ -12,7 +13,7 @@ import { buildPlan, nextPending, progress } from '../domain/planEngine'
 import { diffPlans } from '../domain/diffEngine'
 import { buildSummary } from '../domain/summaryBuilder'
 import { formatDiaCompleto, formatHora } from '../domain/dateCalculator'
-import { establecimiento } from '../data'
+import { ayuda, establecimiento } from '../data'
 
 const route = useRoute()
 const codigo = computed(() => String(route.params.codigo ?? ''))
@@ -86,6 +87,15 @@ const resumen = computed(() => {
         solo-lectura
       />
 
+      <PackingList :plan="plan" solo-lectura />
+
+      <section aria-labelledby="ayudar-titulo">
+        <h2 id="ayudar-titulo" class="text-3xl font-bold text-sky-900">Cómo puedes ayudar</h2>
+        <ul class="mt-2 flex list-disc flex-col gap-2 pl-6 text-lg text-slate-900">
+          <li v-for="c in ayuda.consejos_acompanante" :key="c">{{ c }}</li>
+        </ul>
+      </section>
+
       <section aria-labelledby="lista-titulo">
         <h2 id="lista-titulo" class="text-3xl font-bold text-sky-900">Todos los pasos</h2>
         <ol class="m-0 mt-4 flex list-none flex-col gap-4 p-0">
@@ -109,6 +119,11 @@ const resumen = computed(() => {
       </section>
 
       <ShareSummary :texto="resumen" />
+
+      <RouterLink to="/ayuda" class="btn-secondary w-full">
+        <IconBase name="info" />
+        <span>Preguntas y palabras de salud</span>
+      </RouterLink>
 
       <RouterLink :to="`/plan/${base.paciente.value.paciente_id}`" class="btn-secondary w-full">
         <IconBase name="clipboard" />

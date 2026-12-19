@@ -6,6 +6,7 @@ import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import TimelineStep from '../components/patient/TimelineStep.vue'
 import SimulationPanel from '../components/patient/SimulationPanel.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
+import PackingList from '../components/patient/PackingList.vue'
 import PlanExport from '../components/patient/PlanExport.vue'
 import PrintPlan from '../components/patient/PrintPlan.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
@@ -93,6 +94,8 @@ function onRestaurar() {
         @restaurar="onRestaurar"
       />
 
+      <PackingList :plan="plan" @cambiar="onCambiar" />
+
       <section aria-labelledby="pasos-titulo">
         <h2 id="pasos-titulo" class="text-3xl font-bold text-sky-900">Todos tus pasos</h2>
         <p class="mt-2 text-lg text-slate-800">
@@ -103,6 +106,10 @@ function onRestaurar() {
         </ol>
       </section>
 
+      <RouterLink to="/ayuda" class="btn-secondary w-full">
+        <IconBase name="info" />
+        <span>Preguntas y palabras de salud</span>
+      </RouterLink>
       <PlanExport :plan="plan" :codigo="paciente.paciente_id" :procedimiento="procedimiento.nombre" />
       <ShareSummary
         :texto="resumen"

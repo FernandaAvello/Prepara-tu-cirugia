@@ -132,3 +132,21 @@ export interface ResultadoTriage {
 }
 
 export type TablaCodigos = Record<number, string>
+
+export interface PreguntaFrecuente {
+  id: string
+  pregunta: string
+  respuesta: string
+}
+
+export interface TerminoGlosario {
+  termino: string
+  significado: string
+}
+
+export interface AyudaFile {
+  aviso: string
+  preguntas: PreguntaFrecuente[]
+  glosario: TerminoGlosario[]
+  consejos_acompanante: string[]
+}

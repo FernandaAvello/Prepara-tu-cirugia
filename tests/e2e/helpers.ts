@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-export const RUTAS = ['/#/', '/#/plan', '/#/plan/PAC-061', '/#/acompanante/PAC-061?m=S1&i=2027-01-13T10:00', '/#/centro', '/#/enfermera']
+export const RUTAS = ['/#/', '/#/plan', '/#/plan/PAC-061', '/#/acompanante/PAC-061?m=S1&i=2027-01-13T10:00', '/#/centro', '/#/ayuda', '/#/enfermera']
 
 /** Simula «texto ampliado al 200 %» (WCAG 1.4.4): la raíz crece y todo usa rem. */
 export async function textoAl200(page: Page) {

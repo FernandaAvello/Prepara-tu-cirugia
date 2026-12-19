@@ -1,0 +1,51 @@
+{
+  "aviso": "Datos 100 % ficticios. Las instrucciones son ejemplos y no son indicaciones médicas reales.",
+  "preguntas": [
+    {
+      "id": "Q1",
+      "pregunta": "¿Qué pasa si se me olvida un paso?",
+      "respuesta": "Haz el paso apenas lo recuerdes y avísale al equipo del centro cuando llegues. Si es un paso importante, como el ayuno o un medicamento, llama al centro antes de salir de tu casa."
+    },
+    {
+      "id": "Q2",
+      "pregunta": "¿Por qué cambian las horas de mis pasos?",
+      "respuesta": "Cada paso se cuenta desde la hora de tu cirugía. Si el centro cambia esa hora, la guía vuelve a calcular todo y te muestra lo que antes decía y lo que dice ahora."
+    },
+    {
+      "id": "Q3",
+      "pregunta": "¿Puedo tomar agua durante el ayuno?",
+      "respuesta": "Sigue lo que dice tu paso de ayuno. En este ejemplo se permite agua en poca cantidad. Si tienes dudas, pregunta al centro antes de tomar nada."
+    },
+    {
+      "id": "Q4",
+      "pregunta": "¿Tengo que ir con alguien?",
+      "respuesta": "Sí. En una cirugía ambulatoria te vas a tu casa el mismo día, y no debes manejar. Pídele a un familiar o amistad que te acompañe y te lleve de vuelta."
+    },
+    {
+      "id": "Q5",
+      "pregunta": "¿Mi acompañante puede ver mi plan?",
+      "respuesta": "Sí. En «Mi plan» puedes compartir un resumen o un enlace con una vista simple, solo para leer. Tu acompañante no necesita instalar nada."
+    },
+    {
+      "id": "Q6",
+      "pregunta": "¿Funciona sin internet?",
+      "respuesta": "Sí. Después de abrir la guía una vez con internet, puedes volver a abrirla sin conexión. Tus pasos marcados se guardan solo en este dispositivo."
+    }
+  ],
+  "glosario": [
+    { "termino": "Cirugía ambulatoria", "significado": "Una operación en la que no te quedas hospitalizado. Llegas, te operan y te vas a tu casa el mismo día." },
+    { "termino": "Ayuno", "significado": "Un tiempo sin comer ni beber, para que tu estómago esté vacío durante la operación." },
+    { "termino": "Anestesia", "significado": "Medicina que evita que sientas dolor durante la operación." },
+    { "termino": "Pabellón", "significado": "La sala donde te operan." },
+    { "termino": "Recuperación", "significado": "El lugar y el tiempo en que el equipo te observa después de la operación, hasta que estés bien para irte." },
+    { "termino": "Alta", "significado": "El permiso del equipo de salud para que te vayas a tu casa." },
+    { "termino": "Orden médica", "significado": "El papel o documento en que tu médico pide la operación o un examen." },
+    { "termino": "Paso crítico", "significado": "Un paso muy importante. Si no se hace, la cirugía podría tener que cambiarse de hora." }
+  ],
+  "consejos_acompanante": [
+    "Confirma con la persona que tiene lista su cédula, la orden médica y su lista de medicamentos.",
+    "Pregunta cómo se siente. Si no ha hecho un paso importante, ayúdale a llamar al centro.",
+    "Anota la hora de llegada y llega con ella a la recepción.",
+    "Planea cómo volver a casa: no debe manejar ese día."
+  ]
+}

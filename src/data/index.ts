@@ -1,5 +1,6 @@
 import procedimientosFile from './procedimientos.json'
 import pacientesFile from './pacientes_demo.json'
+import ayudaFile from './ayuda.json'
 import cambiosFile from './cambios_simulados.json'
 import establecimientoFile from './establecimiento.json'
 import tipoViaCsv from './codigos_n231/tipo_via_v1.0.0.csv?raw'
@@ -9,6 +10,7 @@ import especialidadCsv from './codigos_n231/especialidad-subespecialidad_medica_
 import tipoIdentCsv from './codigos_n231/tipo_identificador_v1.0.0.csv?raw'
 import { parseCsvN231, type TablasN231 } from '../domain/n231Decoder'
 import type {
+  AyudaFile,
   CambioSimulado,
   Establecimiento,
   PacienteRegistro,
@@ -64,3 +66,5 @@ export function getProcedimiento(id: string): Procedimiento {
 export function cambioPara(pacienteId: string): CambioSimulado | undefined {
   return cambiosSimulados.find((c) => c.paciente_id === pacienteId)
 }
+
+export const ayuda = ayudaFile as AyudaFile
