@@ -13,6 +13,7 @@ const vistas = [
   ['plan', '/#/plan/PAC-061'],
   ['acompanante', '/#/acompanante/PAC-061?m=S1,S2'],
   ['centro', '/#/centro'],
+  ['ayuda', '/#/ayuda'],
   ['enfermera', '/#/enfermera'],
 ] as const
 

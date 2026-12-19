@@ -75,7 +75,7 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 |---|---|
 | `vue-tsc` (TypeScript estricto) | sin errores |
 | Vitest | **109 / 109** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, **cambio de hora de Chile con reloj fijo y 5 zonas horarias del equipo**, N°231, integridad de datos, **contraste de la paleta**, texto para voz y elección de voz, y generador de `.ics`) |
-| Playwright (Chromium) | **90 / 90** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión (también voz, alto contraste, calendario e impresión), lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión, ayuda y vista de acompañante. Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
+| Playwright (Chromium) | **90 / 90** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión (también voz, alto contraste, calendario e impresión), lectura en voz alta con `speechSynthesis` simulado, alto contraste, calendario e impresión, ayuda y vista de acompañante. Los 7 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
 | axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha, paneles abiertos y **con alto contraste activado** |
 | Lighthouse 13.9 (móvil, build servido, tras el último rediseño) | Accesibilidad **100**, Buenas prácticas **100** y Rendimiento **99–100** en las 4 vistas; SEO 91 (solo falta `robots.txt`, que no aplica a una demo) |
 
@@ -115,7 +115,7 @@ Se adoptó `docs/gu_a_de_dise_o_y_accesibilidad_color_y_tipograf_a.md`: fuente *
 | Barra inferior | Con letra ampliada (> 17 px por rem) pasa a **2 columnas** para que ninguna etiqueta se parta; se comprueba en normal, A+ al 150 % y 200 % |
 
 ## Capturas
-En `docs/capturas/`: móvil 360 px, móvil 360 px con texto al 200 % y escritorio, de cada vista, más el plan con cambio de fecha.
+En `docs/capturas/`: móvil 360 px, móvil 360 px con texto al 200 % y escritorio, de cada vista (inicio, plan, acompañante, centro, ayuda y enfermera), más el plan con cambio de fecha.
 
 ## Uso de IA
 Se trabajó con **Spec-Driven Development** y Claude Code: primero se leyeron las especificaciones y los datos reales, se escribió un plan y se implementó en el orden tipos → dominio + pruebas → UI → Playwright/axe → PWA → documentación. La IA escribió el código; los criterios de aceptación, las capturas y los resultados de este documento provienen de ejecuciones reales.
