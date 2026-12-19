@@ -4,7 +4,6 @@ import { useRoute, RouterLink } from 'vue-router'
 import HeroNextStep from '../components/patient/HeroNextStep.vue'
 import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
-import PackingList from '../components/patient/PackingList.vue'
 import StepNotes from '../components/patient/StepNotes.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
@@ -86,8 +85,6 @@ const resumen = computed(() => {
         :pasos="plan"
         solo-lectura
       />
-
-      <PackingList :plan="plan" solo-lectura />
 
       <section aria-labelledby="ayudar-titulo">
         <h2 id="ayudar-titulo" class="text-3xl font-bold text-sky-900">Cómo puedes ayudar</h2>
