@@ -116,7 +116,28 @@ Se adoptó `docs/gu_a_de_dise_o_y_accesibilidad_color_y_tipograf_a.md`: fuente *
 | Barra inferior | Con letra ampliada (> 17 px por rem) pasa a **2 columnas** para que ninguna etiqueta se parta; se comprueba en normal, A+ al 150 % y 200 % |
 
 ## Capturas
-En `docs/capturas/`: móvil 360 px, móvil 360 px con texto al 200 % y escritorio, de cada vista (inicio, plan, acompañante, centro, ayuda y enfermera), más el plan con cambio de fecha.
+Todas las capturas están en `docs/capturas/` y se generan con `npm run shots`.
+
+### Móvil (360 px)
+| Inicio | Mi plan | Vista para acompañante | Centro | Enfermera | Preguntas y palabras |
+|---|---|---|---|---|---|
+| <img src="docs/capturas/movil-360-inicio.png" alt="Inicio en móvil" width="180"> | <img src="docs/capturas/movil-360-plan.png" alt="Mi plan en móvil" width="180"> | <img src="docs/capturas/movil-360-acompanante.png" alt="Vista para acompañante en móvil" width="180"> | <img src="docs/capturas/movil-360-centro.png" alt="Centro en móvil" width="180"> | <img src="docs/capturas/movil-360-enfermera.png" alt="Enfermera en móvil" width="180"> | <img src="docs/capturas/movil-360-ayuda.png" alt="Preguntas y palabras en móvil" width="180"> |
+
+### Móvil con texto al 200 %
+| Inicio | Mi plan | Vista para acompañante | Centro | Enfermera | Preguntas y palabras |
+|---|---|---|---|---|---|
+| <img src="docs/capturas/movil-360-zoom200-inicio.png" alt="Inicio en móvil con texto al 200 %" width="180"> | <img src="docs/capturas/movil-360-zoom200-plan.png" alt="Mi plan en móvil con texto al 200 %" width="180"> | <img src="docs/capturas/movil-360-zoom200-acompanante.png" alt="Vista para acompañante en móvil con texto al 200 %" width="180"> | <img src="docs/capturas/movil-360-zoom200-centro.png" alt="Centro en móvil con texto al 200 %" width="180"> | <img src="docs/capturas/movil-360-zoom200-enfermera.png" alt="Enfermera en móvil con texto al 200 %" width="180"> | <img src="docs/capturas/movil-360-zoom200-ayuda.png" alt="Preguntas y palabras en móvil con texto al 200 %" width="180"> |
+
+### Plan con cambio de fecha (Antes / Nuevo)
+<img src="docs/capturas/movil-360-plan-cambio.png" alt="Plan con aviso de cambio de fecha y valores Antes y Nuevo" width="180">
+
+### Escritorio
+<img src="docs/capturas/escritorio-inicio.png" alt="Inicio en escritorio" width="400">
+<img src="docs/capturas/escritorio-plan.png" alt="Mi plan en escritorio" width="400">
+<img src="docs/capturas/escritorio-acompanante.png" alt="Vista para acompañante en escritorio" width="400">
+<img src="docs/capturas/escritorio-centro.png" alt="Centro en escritorio" width="400">
+<img src="docs/capturas/escritorio-enfermera.png" alt="Enfermera en escritorio" width="400">
+<img src="docs/capturas/escritorio-ayuda.png" alt="Preguntas y palabras en escritorio" width="400">
 
 ## Proceso
 El trabajo se hizo por fases, con un commit verificado por cada una (tipos, dominio y pruebas en verde antes de pasar a la interfaz):
