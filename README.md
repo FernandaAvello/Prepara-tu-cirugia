@@ -6,6 +6,10 @@ PWA en Vue 3 + TypeScript + Tailwind para que una persona mayor (o su acompañan
 
 ## Cómo probarlo
 
+**Versión en línea:** https://fernandaavello.github.io/Prepara-tu-cirugia/ (se publica sola desde `main` con GitHub Pages; tras abrirla una vez con internet, también funciona sin conexión).
+
+Para ejecutarla en tu equipo:
+
 ```bash
 npm install
 npm run dev          # desarrollo
