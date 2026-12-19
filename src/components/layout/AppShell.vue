@@ -6,10 +6,12 @@ import IconBase from '../ui/IconBase.vue'
 import { AVISO_FICTICIO } from '../../data'
 import { useAnnouncer } from '../../composables/useAnnouncer'
 import { useDisplayPrefs } from '../../composables/useDisplayPrefs'
+import { useSpeech } from '../../composables/useSpeech'
 
 const route = useRoute()
 const { mensaje, announce } = useAnnouncer()
 const letra = useDisplayPrefs()
+const voz = useSpeech()
 
 function saltar() {
   document.getElementById('vista-titulo')?.focus()
@@ -19,10 +21,11 @@ function saltar() {
 watch(
   () => route.fullPath,
   async () => {
+    voz.detener() // la lectura de la vista anterior no debe seguir sonando
     await nextTick()
     const h1 = document.getElementById('vista-titulo')
     const titulo = h1?.textContent?.trim() || String(route.meta.titulo ?? '')
-    document.title = `${titulo} · Prepara tu procedimiento`
+    document.title = `${titulo} · Prepara tu Cirugía`
     h1?.focus({ preventScroll: true })
     announce(`Vista: ${titulo}`)
   },
@@ -51,7 +54,7 @@ function cambiarLetra(dir: 1 | -1) {
           <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-sky-700 shadow">
             <IconBase name="clipboard" />
           </span>
-          <span class="min-w-0">Prepara tu cirugía</span>
+          <span class="min-w-0">Prepara tu Cirugía</span>
         </RouterLink>
 
         <div role="group" aria-label="Tamaño de letra" class="flex flex-wrap items-center gap-2">

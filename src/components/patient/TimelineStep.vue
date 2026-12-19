@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import IconBase, { type IconName } from '../ui/IconBase.vue'
 import StepNotes from './StepNotes.vue'
+import SpeakButton from '../ui/SpeakButton.vue'
 import { etiquetaTipo } from '../../domain/tipoPaso'
 import type { PasoCalculado } from '../../types'
 
@@ -12,8 +13,8 @@ defineEmits<{ cambiar: [id: string, marcado: boolean] }>()
 const tema = computed(() => {
   if (props.paso.completado) return { borde: 'border-green-700', tile: 'bg-green-100 text-green-800', texto: 'text-green-900', icono: 'check' as IconName }
   switch (props.paso.tipo) {
-    case 'no hacer': return { borde: 'border-orange-700', tile: 'bg-orange-100 text-orange-900', texto: 'text-orange-900', icono: 'ban' as IconName }
-    case 'llevar': return { borde: 'border-teal-700', tile: 'bg-teal-100 text-teal-900', texto: 'text-teal-900', icono: 'bag' as IconName }
+    case 'no hacer': return { borde: 'border-red-700', tile: 'bg-red-100 text-red-900', texto: 'text-red-900', icono: 'ban' as IconName }
+    case 'llevar': return { borde: 'border-sky-700', tile: 'bg-sky-100 text-sky-900', texto: 'text-sky-900', icono: 'bag' as IconName }
     default: return { borde: 'border-sky-700', tile: 'bg-sky-100 text-sky-900', texto: 'text-sky-900', icono: 'arrow-right' as IconName }
   }
 })
@@ -45,6 +46,13 @@ const tema = computed(() => {
     <p class="mt-2 text-lg text-slate-800">{{ paso.textoSimple }}</p>
 
     <StepNotes class="mt-3" :paso="paso" />
+
+    <SpeakButton
+      class="mt-3"
+      :id="`paso-${paso.id}`"
+      :texto="`${paso.titulo}. ${paso.fechaHoraLegible}. ${paso.textoSimple}`"
+      variante="claro"
+    />
 
     <label
       v-if="!soloLectura"

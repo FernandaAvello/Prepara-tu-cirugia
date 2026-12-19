@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import StepNotes from './StepNotes.vue'
+import SpeakButton from '../ui/SpeakButton.vue'
 import { etiquetaTipo } from '../../domain/tipoPaso'
 import ProgressBar from '../ui/ProgressBar.vue'
 import IconBase from '../ui/IconBase.vue'
@@ -9,28 +10,9 @@ import type { PasoCalculado, Progreso } from '../../types'
 const props = defineProps<{ paso?: PasoCalculado; avance: Progreso; soloLectura?: boolean }>()
 defineEmits<{ marcar: [id: string] }>()
 
-const puedeHablar = typeof window !== 'undefined' && 'speechSynthesis' in window
-const hablando = ref(false)
-
 const texto = computed(() =>
   props.paso ? `${props.paso.titulo}. ${props.paso.fechaHoraLegible}. ${props.paso.textoSimple}` : '',
 )
-
-function escuchar() {
-  const synth = window.speechSynthesis
-  if (hablando.value) {
-    synth.cancel()
-    hablando.value = false
-    return
-  }
-  const u = new SpeechSynthesisUtterance(texto.value)
-  u.lang = 'es-CL'
-  u.rate = 0.9
-  u.onend = u.onerror = () => (hablando.value = false)
-  hablando.value = true
-  synth.cancel()
-  synth.speak(u)
-}
 </script>
 
 <template>
@@ -51,21 +33,12 @@ function escuchar() {
       </p>
       <p class="mt-3 text-lg">{{ paso.textoSimple }}</p>
       <StepNotes class="mt-3" :paso="paso" />
-      <div v-if="!soloLectura" class="mt-4 flex flex-col gap-3">
-        <button type="button" class="btn-light w-full !min-h-14 text-xl" @click="$emit('marcar', paso.id)">
+      <div class="mt-4 flex flex-col gap-3">
+        <button v-if="!soloLectura" type="button" class="btn-light w-full !min-h-14 text-xl" @click="$emit('marcar', paso.id)">
           <IconBase name="check-circle" />
           <span>Ya lo cumplí<span class="sr-only">: {{ paso.titulo }}</span></span>
         </button>
-        <button
-          v-if="puedeHablar"
-          type="button"
-          class="btn w-full border-white bg-transparent text-white hover:bg-white/20"
-          :aria-pressed="hablando"
-          @click="escuchar"
-        >
-          <IconBase name="volume" />
-          <span>{{ hablando ? 'Detener lectura' : 'Escuchar este paso' }}</span>
-        </button>
+        <SpeakButton id="hero" :texto="texto" variante="oscuro" />
       </div>
     </template>
     <p v-else class="mt-2 flex items-start gap-2 text-2xl font-bold">

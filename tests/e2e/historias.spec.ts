@@ -29,7 +29,7 @@ test.describe('Navegación: siempre se puede volver', () => {
     await page.getByRole('link', { name: 'Cambiar de paciente o código' }).click()
     await expect(page).toHaveURL(/#\/$/)
     await page.goto('/#/plan/PAC-061')
-    await page.getByRole('link', { name: 'Prepara tu cirugía' }).click()
+    await page.getByRole('link', { name: 'Prepara tu Cirugía' }).click()
     await expect(page).toHaveURL(/#\/$/)
     await page.goto('/#/enfermera')
     await page.getByRole('link', { name: 'Inicio' }).click()

@@ -9,8 +9,8 @@ const router = useRouter()
 const ultimo = ultimoCodigo()
 const colores = [
   'bg-sky-100 text-sky-900 border-sky-700',
-  'bg-teal-100 text-teal-900 border-teal-700',
-  'bg-orange-100 text-orange-900 border-orange-700',
+  'bg-sky-100 text-sky-900 border-sky-700',
+  'bg-sky-100 text-sky-900 border-sky-700',
 ]
 </script>
 
@@ -18,12 +18,12 @@ const colores = [
   <section class="flex flex-col items-center gap-3 text-center">
     <svg class="h-28 w-auto" viewBox="0 0 160 112" aria-hidden="true" focusable="false">
       <circle cx="80" cy="56" r="52" fill="#bae6fd" />
-      <circle cx="26" cy="24" r="8" fill="#99f6e4" />
-      <circle cx="140" cy="86" r="10" fill="#fed7aa" />
-      <rect x="40" y="22" width="80" height="72" rx="12" fill="#fff" stroke="#1d4ed8" stroke-width="4" />
-      <rect x="40" y="22" width="80" height="20" rx="12" fill="#1d4ed8" />
-      <rect x="56" y="14" width="8" height="16" rx="4" fill="#0f766e" />
-      <rect x="96" y="14" width="8" height="16" rx="4" fill="#0f766e" />
+      <circle cx="26" cy="24" r="8" fill="#e0f2fe" />
+      <circle cx="140" cy="86" r="10" fill="#7dd3fc" />
+      <rect x="40" y="22" width="80" height="72" rx="12" fill="#fff" stroke="#0369a1" stroke-width="4" />
+      <rect x="40" y="22" width="80" height="20" rx="12" fill="#0369a1" />
+      <rect x="56" y="14" width="8" height="16" rx="4" fill="#0369a1" />
+      <rect x="96" y="14" width="8" height="16" rx="4" fill="#0369a1" />
       <path d="m56 66 12 12 22-24" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M96 62h12M96 78h12" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" />
     </svg>
@@ -68,9 +68,9 @@ const colores = [
       </ul>
     </section>
 
-    <section aria-labelledby="enf-titulo" class="rounded-2xl border-2 border-teal-700 bg-teal-50 p-4">
-      <h2 id="enf-titulo" class="text-2xl font-bold text-teal-900">¿Eres del equipo de enfermería?</h2>
-      <RouterLink to="/enfermera" class="btn mt-3 w-full border-teal-700 bg-teal-700 text-white hover:bg-teal-800">
+    <section aria-labelledby="enf-titulo" class="rounded-2xl border-2 border-sky-700 bg-sky-50 p-4">
+      <h2 id="enf-titulo" class="text-2xl font-bold text-sky-900">¿Eres del equipo de enfermería?</h2>
+      <RouterLink to="/enfermera" class="btn mt-3 w-full border-sky-700 bg-sky-700 text-white hover:bg-sky-800">
         <IconBase name="pulse" />
         <span>Ver quién necesita ayuda</span>
       </RouterLink>

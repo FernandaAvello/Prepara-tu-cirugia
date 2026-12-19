@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import HeroNextStep from '../components/patient/HeroNextStep.vue'
 import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import TimelineStep from '../components/patient/TimelineStep.vue'
 import SimulationPanel from '../components/patient/SimulationPanel.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
+import VoicePrefs from '../components/ui/VoicePrefs.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import { usePatientPlan } from '../composables/usePatientPlan'
@@ -34,8 +35,18 @@ function onCambiar(id: string, marcado: boolean) {
   announce(`${marcado ? 'Marcaste' : 'Desmarcaste'} «${p?.titulo ?? id}». Avance: ${avance.value.texto}.`)
 }
 
+function irAlInicio() {
+  // Esperar al re-render: el plan cambia de alto y el navegador puede reubicar el scroll.
+  nextTick(() => {
+    document.getElementById('vista-titulo')?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }))
+  })
+}
+
 function onAplicar(inicio: string, motivo: string) {
   aplicarCambio(inicio, motivo)
+  irAlInicio()
   announce(
     hayCambio.value
       ? `La fecha de tu cirugía cambió. Ahora es a las ${formatHora(inicioActual.value)} del ${formatDiaCompleto(inicioActual.value)}. Recalculamos tus horarios.`
@@ -45,6 +56,7 @@ function onAplicar(inicio: string, motivo: string) {
 
 function onRestaurar() {
   restaurar()
+  irAlInicio()
   announce('Restauramos la fecha original de tu cirugía y recalculamos tus horarios.')
 }
 </script>
@@ -70,6 +82,7 @@ function onRestaurar() {
 
     <div class="mt-5 flex flex-col gap-5">
       <HeroNextStep :paso="siguiente" :avance="avance" @marcar="(id) => onCambiar(id, true)" />
+      <VoicePrefs />
       <ChangeDateBanner
         v-if="hayCambio"
         :antes="inicioOriginal"

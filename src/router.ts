@@ -1,9 +1,11 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
-import PatientView from './views/PatientView.vue'
-import CompanionView from './views/CompanionView.vue'
-import CenterView from './views/CenterView.vue'
-import NurseView from './views/NurseView.vue'
+
+// Pantallas secundarias bajo demanda (la PWA las deja en caché para uso sin conexión).
+const PatientView = () => import('./views/PatientView.vue')
+const CompanionView = () => import('./views/CompanionView.vue')
+const CenterView = () => import('./views/CenterView.vue')
+const NurseView = () => import('./views/NurseView.vue')
 
 export const router = createRouter({
   history: createWebHashHistory(),

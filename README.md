@@ -1,4 +1,4 @@
-# Prepara tu procedimiento — guía para cirugía ambulatoria
+# Prepara tu Cirugía — guía para cirugía ambulatoria
 
 PWA en Vue 3 + TypeScript + Tailwind para que una persona mayor (o su acompañante) sepa **qué hacer, a qué hora y qué le falta** antes de una cirugía ambulatoria. Funciona en 360 px, con texto al 200 %, solo con teclado y sin conexión.
 
@@ -29,7 +29,7 @@ Ruta rápida: en **Inicio**, tocar «PAC-061» (CA1–CA3), luego **Enfermera** 
 | Enfermera: quién tiene pasos críticos sin marcar a menos de 24 h | **Enfermera**: «3 pacientes necesitan ayuda», pasos críticos faltantes y «Llamar acompañante» (simulado) | CA7 |
 
 ## Navegación
-Siempre hay una salida: la marca «Prepara tu cirugía» (arriba) y la pestaña **Inicio** llevan al inicio; el plan tiene «Cambiar de paciente o código»; y la app recuerda al último paciente («Continuar con…»). Barra inferior: **Inicio · Mi plan · Centro · Enfermera** (4 pestañas con icono y texto; «Centro» abre la vista Establecimiento).
+Siempre hay una salida: la marca «Prepara tu Cirugía» (arriba) y la pestaña **Inicio** llevan al inicio; el plan tiene «Cambiar de paciente o código»; y la app recuerda al último paciente («Continuar con…»). Barra inferior: **Inicio · Mi plan · Centro · Enfermera** (4 pestañas con icono y texto; «Centro» abre la vista Establecimiento).
 
 ## Problema de usuario priorizado
 
@@ -63,9 +63,10 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | Prueba | Resultado |
 |---|---|
 | `vue-tsc` (TypeScript estricto) | sin errores |
-| Vitest | **44 / 44** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos y **contraste de la paleta**) |
-| Playwright (Chromium) | **60 / 60** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión) |
+| Vitest | **46 / 46** (CA1, CA2, CA3, CA7, bordes de 24 h y 0 h, N°231, integridad de datos y **contraste de la paleta**) |
+| Playwright (Chromium) | **59 / 59** (CA1–CA7, las 6 historias, guía de diseño, letra al 150 % y 200 %, botones ≥ 48 px, sin conexión). Los 6 generadores de capturas de `npm run shots` se omiten en la ejecución normal |
 | axe (`wcag2a/2aa/21a/21aa/best-practice`) | **0 violaciones** en las 4 vistas, con cambio de fecha y paneles abiertos |
+| Lighthouse 13.9 (móvil, build servido) | Accesibilidad **100** en Mi plan, Centro y Enfermera y **96** en Inicio; Buenas prácticas **100** en las cuatro |
 
 | Criterio | Cómo se verifica |
 |---|---|
@@ -77,7 +78,7 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 | CA7 | 09:00 del 11-01-2027 → exactamente PAC-063, PAC-067, PAC-070; PAC-066 «Al día» |
 | Offline | tras la primera carga, con la red cortada, la app recarga y navega |
 
-No se ejecutó Lighthouse; axe es la verificación automática de accesibilidad usada.
+En Inicio, Lighthouse marca solo la auditoría `target-size`: en su emulación (412×823, sin desplazar la página) la barra inferior fija cubre parte del botón «Ver mi plan». Al desplazar la página el botón queda completo y axe no reporta nada, pero es un detalle de diseño que conviene vigilar.
 
 ### Límites conocidos
 - El 200 % se simula con `font-size: 200 %` en la raíz (todo está en `rem`), no con el zoom real de cada dispositivo.
@@ -107,5 +108,3 @@ En `docs/capturas/`: móvil 360 px, móvil 360 px con texto al 200 % y escritori
 
 ## Uso de IA
 Se trabajó con **Spec-Driven Development** y Claude Code: primero se leyeron las especificaciones y los datos reales, se escribió un plan y se implementó en el orden tipos → dominio + pruebas → UI → Playwright/axe → PWA → documentación. La IA escribió el código; los criterios de aceptación, las capturas y los resultados de este documento provienen de ejecuciones reales.
-
-**Tiempo invertido:** pendiente de completar por la autora.

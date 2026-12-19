@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
-        name: 'Prepara tu procedimiento',
-        short_name: 'Mi cirugía',
+        name: 'Prepara tu Cirugía',
+        short_name: 'Prepara tu Cirugía',
         description: 'Guía clara para preparar una cirugía ambulatoria. Datos ficticios de demostración.',
         lang: 'es-CL',
         theme_color: '#0369a1',

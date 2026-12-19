@@ -4,6 +4,7 @@ import { useRoute, RouterLink } from 'vue-router'
 import HeroNextStep from '../components/patient/HeroNextStep.vue'
 import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
+import VoicePrefs from '../components/ui/VoicePrefs.vue'
 import StepNotes from '../components/patient/StepNotes.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
@@ -56,15 +57,15 @@ const resumen = computed(() => {
 
 <template>
   <template v-if="base.paciente.value && base.procedimiento.value">
-    <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-teal-900">Vista para acompañante</h1>
+    <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">Vista para acompañante</h1>
     <p class="mt-2 text-xl text-slate-800">
       Plan de <strong>{{ base.paciente.value.paciente_id }}</strong>: {{ base.procedimiento.value.nombre }}.
       <template v-if="compartido">Estás viendo el plan que te compartieron.</template>
     </p>
 
     <div class="mt-4 flex flex-col gap-5">
-      <section class="card !border-teal-700" aria-labelledby="cuando-donde">
-        <h2 id="cuando-donde" class="text-2xl font-bold text-teal-900">Cuándo y dónde</h2>
+      <section class="card !border-sky-700" aria-labelledby="cuando-donde">
+        <h2 id="cuando-donde" class="text-2xl font-bold text-sky-900">Cuándo y dónde</h2>
         <p class="mt-2 flex items-start gap-2 text-xl font-bold text-slate-900">
           <IconBase name="calendar" class="mt-0.5" />
           <span class="min-w-0">{{ formatHora(inicio) }} del {{ formatDiaCompleto(inicio) }}</span>
@@ -76,6 +77,7 @@ const resumen = computed(() => {
       </section>
 
       <HeroNextStep :paso="siguiente" :avance="avance" solo-lectura />
+      <VoicePrefs />
 
       <ChangeDateBanner
         v-if="hayCambio"
@@ -87,7 +89,7 @@ const resumen = computed(() => {
       />
 
       <section aria-labelledby="lista-titulo">
-        <h2 id="lista-titulo" class="text-3xl font-bold text-teal-900">Todos los pasos</h2>
+        <h2 id="lista-titulo" class="text-3xl font-bold text-sky-900">Todos los pasos</h2>
         <ol class="m-0 mt-3 flex list-none flex-col gap-3 p-0">
           <li
             v-for="p in plan"
@@ -117,7 +119,7 @@ const resumen = computed(() => {
     </div>
   </template>
   <template v-else>
-    <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-teal-900">No encontramos ese plan</h1>
+    <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">No encontramos ese plan</h1>
     <p class="mb-4 mt-2 text-xl text-slate-800">Escribe el código de la cirugía de tu familiar.</p>
     <CodeEntryForm />
   </template>
