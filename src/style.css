@@ -110,6 +110,9 @@ html.alto-contraste {
   --color-red-900: #450a0a;
   --color-amber-700: #78350f;
   --color-amber-900: #451a03;
+  --color-sky-200: #082f49;
+  --color-red-200: #7f1d1d;
+  --color-green-200: #14532d;
 }
 html.alto-contraste a:not([class*='btn']) {
   text-decoration: underline;

@@ -92,8 +92,8 @@ const resumen = computed(() => {
           <li
             v-for="p in plan"
             :key="p.id"
-            class="min-w-0 rounded-2xl p-4"
-            :class="p.completado ? 'bg-green-50' : 'bg-sky-50'"
+            class="min-w-0 rounded-2xl border p-4"
+            :class="p.completado ? 'border-green-200 bg-green-50' : 'border-sky-200 bg-sky-50'"
           >
             <p class="flex items-start gap-2 text-xl font-bold text-slate-900">
               <IconBase :name="p.completado ? 'check-circle' : 'clock'" class="mt-0.5" :class="p.completado ? 'text-green-700' : 'text-slate-700'" />
