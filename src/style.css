@@ -115,9 +115,9 @@ html.alto-contraste a:not([class*='btn']) {
   text-decoration: underline;
 }
 
-/* Impresión en letra grande: blanco y negro, sin controles, sin cortar pasos a la mitad. */
+/* Impresión: no se imprime la pantalla, sino la hoja propia de PrintPlan (lista de pendientes
+   y listos). Aquí solo se asegura blanco y negro y que el contenido use todo el ancho. */
 @media print {
-  html { font-size: 150% !important; }
   *, *::before, *::after {
     background: #fff !important;
     color: #000 !important;
@@ -125,10 +125,7 @@ html.alto-contraste a:not([class*='btn']) {
     text-shadow: none !important;
   }
   [class*='border'] { border-color: #000 !important; }
-  /* El relleno de la barra de avance es lo único que debe salir en negro sólido. */
-  [role='progressbar'] > div { background: #000 !important; }
-  main { max-width: none !important; }
-  li, section, details { break-inside: avoid; }
+  main { max-width: none !important; padding: 0 !important; }
 }
 
 /* Las tarjetas llevan borde slate-300: es decorativo (el contenido ya está separado por

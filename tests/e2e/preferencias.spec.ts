@@ -120,32 +120,80 @@ test.describe('Calendario (.ics)', () => {
   })
 })
 
-test.describe('Impresión en letra grande', () => {
-  test('en pantalla de impresión se ocultan los controles y se mantiene el aviso de datos ficticios', async ({ page }) => {
-    await page.emulateMedia({ media: 'print' })
-    await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Alto contraste' })).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Agregar a mi calendario' })).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Escuchar este paso' }).first()).toBeHidden()
-    await expect(page.getByText('Simular cambio de fecha')).toBeHidden()
-    await expect(page.getByRole('complementary', { name: 'Aviso de datos ficticios' })).toBeVisible()
-    await expect(page.locator('[data-paso="S4"]')).toContainText('Desde las 00:30 del 12 de enero')
+test.describe('Impresión: lista de pendientes y listos', () => {
+  test('en pantalla la hoja de impresión no se ve', async ({ page }) => {
+    await expect(page.locator('[data-impresion]')).toBeHidden()
   })
 
-  test('imprime en negro sobre blanco y con letra más grande', async ({ page }) => {
-    const normal = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))
+  test('al imprimir solo sale la lista: se oculta la app y se mantiene el aviso de datos ficticios', async ({ page }) => {
     await page.emulateMedia({ media: 'print' })
-    const medidas = await page.evaluate(() => {
-      const hero = document.querySelector<HTMLElement>('section[aria-labelledby="hero-titulo"]')!
+    const hoja = page.locator('[data-impresion]')
+    await expect(hoja).toBeVisible()
+    await expect(hoja.getByRole('heading', { name: 'Pendientes (7)' })).toBeVisible()
+    await expect(hoja.getByRole('heading', { name: 'Listos (0)' })).toBeVisible()
+    // Nada de la pantalla interactiva.
+    await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeHidden()
+    await expect(page.getByRole('region', { name: 'Tu próximo paso' })).toBeHidden()
+    await expect(page.locator('[data-paso="S1"]')).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Agregar a mi calendario' })).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Alto contraste' })).toBeHidden()
+    await expect(page.getByRole('complementary', { name: 'Aviso de datos ficticios' })).toBeVisible()
+  })
+
+  test('separa lo pendiente de lo listo y conserva las horas exactas (CA1 y CA2)', async ({ page }) => {
+    await page.locator('[data-paso="S1"]').getByRole('checkbox').check()
+    await page.locator('[data-paso="S2"]').getByRole('checkbox').check()
+    await page.emulateMedia({ media: 'print' })
+    const hoja = page.locator('[data-impresion]')
+    await expect(hoja.getByRole('heading', { name: 'Pendientes (5)' })).toBeVisible()
+    await expect(hoja.getByRole('heading', { name: 'Listos (2)' })).toBeVisible()
+    const pendientes = hoja.locator('section[aria-labelledby="imp-pendientes"]')
+    const listos = hoja.locator('section[aria-labelledby="imp-listos"]')
+    await expect(pendientes.locator('[data-imp-paso="S4"]')).toContainText('Desde las 00:30 del 12 de enero')
+    await expect(pendientes.locator('[data-imp-paso="S5"]')).toContainText('06:30')
+    await expect(pendientes.locator('[data-imp-paso="S1"]')).toHaveCount(0)
+    await expect(listos.locator('[data-imp-paso="S1"]')).toContainText('Suspender el medicamento indicado')
+    await expect(listos.locator('[data-imp-paso="S2"]')).toHaveCount(1)
+  })
+
+  test('marca los pasos críticos con texto y muestra Antes / Nuevo tras un cambio de fecha (CA3)', async ({ page }) => {
+    await page.getByText('Simular cambio de fecha').click()
+    await page.getByRole('button', { name: /Aplicar cambio/ }).click()
+    await page.emulateMedia({ media: 'print' })
+    const hoja = page.locator('[data-impresion]')
+    await expect(hoja).toContainText('La fecha cambió')
+    await expect(hoja.locator('[data-imp-paso="S1"]')).toContainText('Paso crítico')
+    const s4 = hoja.locator('[data-imp-paso="S4"]')
+    await expect(s4).toContainText('Antes:')
+    await expect(s4).toContainText('Nuevo:')
+    await expect(s4).toContainText('Desde las 02:00 del 13 de enero')
+  })
+
+  test('imprime en negro sobre blanco y con letra grande (pt, sin depender del tamaño de pantalla)', async ({ page }) => {
+    await page.emulateMedia({ media: 'print' })
+    const m = await page.evaluate(() => {
+      const li = document.querySelector<HTMLElement>('[data-imp-paso="S1"]')!
+      const titulo = li.querySelector('p')!
       return {
-        html: parseFloat(getComputedStyle(document.documentElement).fontSize),
-        fondo: getComputedStyle(hero).backgroundColor,
-        color: getComputedStyle(hero.querySelector('p')!).color,
+        fondo: getComputedStyle(li).backgroundColor,
+        color: getComputedStyle(titulo).color,
+        // 15pt = 20px
+        tamano: parseFloat(getComputedStyle(titulo).fontSize),
       }
     })
-    expect(medidas.html).toBeGreaterThanOrEqual(normal * 1.4)
-    expect(medidas.fondo).toBe('rgb(255, 255, 255)')
-    expect(medidas.color).toBe('rgb(0, 0, 0)')
+    expect(m.fondo).toBe('rgb(255, 255, 255)')
+    expect(m.color).toBe('rgb(0, 0, 0)')
+    expect(m.tamano).toBeGreaterThanOrEqual(20)
+  })
+
+  test('cada paso cabe entero en una página y no se corta a la derecha', async ({ page }) => {
+    await page.emulateMedia({ media: 'print' })
+    await page.setViewportSize({ width: 700, height: 900 })
+    const r = await sinDesborde(page)
+    expect(r.scrollWidth).toBeLessThanOrEqual(r.innerWidth)
+    expect(r.fuera).toEqual([])
+    const evita = await page.evaluate(() => getComputedStyle(document.querySelector('[data-imp-paso="S1"]')!).breakInside)
+    expect(evita).toBe('avoid')
   })
 
   test('el botón abre el diálogo de impresión', async ({ page }) => {
@@ -155,7 +203,7 @@ test.describe('Impresión en letra grande', () => {
         ;(window as unknown as { __impreso: number }).__impreso++
       }
     })
-    await page.getByRole('button', { name: 'Imprimir en letra grande' }).click()
+    await page.getByRole('button', { name: 'Imprimir mi lista de pasos' }).click()
     expect(await page.evaluate(() => (window as unknown as { __impreso: number }).__impreso)).toBe(1)
   })
 })

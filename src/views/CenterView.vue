@@ -10,7 +10,7 @@ const tipoId = tablasN231.tipoIdentificador[TIPO_IDENT_HISTORIA_CLINICA]
 <template>
   <h1 id="vista-titulo" tabindex="-1" class="text-4xl font-bold leading-tight text-sky-900">Establecimiento</h1>
 
-  <section class="card mt-4" aria-labelledby="centro-nombre">
+  <section class="mt-4" aria-labelledby="centro-nombre">
     <h2 id="centro-nombre" class="flex items-start gap-2 text-xl font-bold">
       <IconBase name="building" class="mt-0.5" />
       <span class="min-w-0">{{ establecimiento.nombre }}</span>
@@ -32,7 +32,7 @@ const tipoId = tablasN231.tipoIdentificador[TIPO_IDENT_HISTORIA_CLINICA]
     <span class="min-w-0">{{ AVISO_FICTICIO }} Este centro no existe.</span>
   </p>
 
-  <details class="card mt-4">
+  <details class="mt-5 border-t-2 border-slate-300 pt-3">
     <summary class="min-h-12 cursor-pointer py-2.5 text-lg font-bold">Detalles técnicos / Códigos N°231</summary>
     <p class="mt-1 text-base text-slate-800">
       Códigos de la Norma Técnica N°231 (Estándares de Información en Salud, DEIS - MINSAL) que respaldan la dirección.

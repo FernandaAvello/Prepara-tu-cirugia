@@ -7,7 +7,7 @@ import TimelineStep from '../components/patient/TimelineStep.vue'
 import SimulationPanel from '../components/patient/SimulationPanel.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
 import PlanExport from '../components/patient/PlanExport.vue'
-import VoicePrefs from '../components/ui/VoicePrefs.vue'
+import PrintPlan from '../components/patient/PrintPlan.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import { usePatientPlan } from '../composables/usePatientPlan'
@@ -64,6 +64,7 @@ function onRestaurar() {
 
 <template>
   <template v-if="paciente && procedimiento">
+    <div class="print:hidden">
     <RouterLink to="/" class="btn-ghost -ml-2 !justify-start !px-2">
       <IconBase name="arrow-left" />
       <span>Cambiar de paciente o código</span>
@@ -71,7 +72,7 @@ function onRestaurar() {
 
     <h1 id="vista-titulo" tabindex="-1" class="mt-1 text-4xl font-bold leading-tight text-sky-900">Mi plan</h1>
 
-    <div class="card mt-3 !border-sky-700">
+    <div class="mt-3">
       <p class="text-lg text-slate-800"><span class="font-bold">{{ etiquetaId }}:</span> {{ paciente.paciente_id }}</p>
       <p class="text-xl font-bold text-slate-900">{{ procedimiento.nombre }}</p>
       <p class="text-base text-slate-700">Especialidad: {{ especialidad }}</p>
@@ -83,7 +84,6 @@ function onRestaurar() {
 
     <div class="mt-5 flex flex-col gap-5">
       <HeroNextStep :paso="siguiente" :avance="avance" @marcar="(id) => onCambiar(id, true)" />
-      <VoicePrefs />
       <ChangeDateBanner
         v-if="hayCambio"
         :antes="inicioOriginal"
@@ -95,11 +95,10 @@ function onRestaurar() {
 
       <section aria-labelledby="pasos-titulo">
         <h2 id="pasos-titulo" class="text-3xl font-bold text-sky-900">Todos tus pasos</h2>
-        <p class="mt-2 flex items-start gap-2 rounded-xl border-2 border-sky-700 bg-sky-50 p-3 text-lg text-sky-950">
-          <IconBase name="info" class="mt-0.5" />
-          <span class="min-w-0">Cuando termines un paso, toca el botón <strong>«Ya lo cumplí»</strong> de ese paso.</span>
+        <p class="mt-2 text-lg text-slate-800">
+          Cuando termines un paso, toca <strong>«Ya lo cumplí»</strong> en ese paso.
         </p>
-        <ol class="m-0 mt-4 flex list-none flex-col gap-4 p-0">
+        <ol class="m-0 mt-5 flex list-none flex-col gap-7 p-0">
           <TimelineStep v-for="(p, idx) in plan" :key="p.id" :paso="p" :numero="idx + 1" :total="plan.length" @cambiar="onCambiar" />
         </ol>
       </section>
@@ -116,6 +115,15 @@ function onRestaurar() {
         @aplicar="onAplicar"
       />
     </div>
+    </div>
+
+    <PrintPlan
+      :plan="plan"
+      :codigo="paciente.paciente_id"
+      :procedimiento="procedimiento.nombre"
+      :inicio="inicioActual"
+      :inicio-original="hayCambio ? inicioOriginal : undefined"
+    />
   </template>
 
   <template v-else>

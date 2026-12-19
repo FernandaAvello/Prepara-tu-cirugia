@@ -4,7 +4,6 @@ import { useRoute, RouterLink } from 'vue-router'
 import HeroNextStep from '../components/patient/HeroNextStep.vue'
 import ChangeDateBanner from '../components/patient/ChangeDateBanner.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
-import VoicePrefs from '../components/ui/VoicePrefs.vue'
 import StepNotes from '../components/patient/StepNotes.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
@@ -64,7 +63,7 @@ const resumen = computed(() => {
     </p>
 
     <div class="mt-4 flex flex-col gap-5">
-      <section class="card !border-sky-700" aria-labelledby="cuando-donde">
+      <section aria-labelledby="cuando-donde">
         <h2 id="cuando-donde" class="text-2xl font-bold text-sky-900">Cuándo y dónde</h2>
         <p class="mt-2 flex items-start gap-2 text-xl font-bold text-slate-900">
           <IconBase name="calendar" class="mt-0.5" />
@@ -77,7 +76,6 @@ const resumen = computed(() => {
       </section>
 
       <HeroNextStep :paso="siguiente" :avance="avance" solo-lectura />
-      <VoicePrefs />
 
       <ChangeDateBanner
         v-if="hayCambio"
@@ -90,19 +88,19 @@ const resumen = computed(() => {
 
       <section aria-labelledby="lista-titulo">
         <h2 id="lista-titulo" class="text-3xl font-bold text-sky-900">Todos los pasos</h2>
-        <ol class="m-0 mt-3 flex list-none flex-col gap-3 p-0">
+        <ol class="m-0 mt-4 flex list-none flex-col gap-6 p-0">
           <li
             v-for="p in plan"
             :key="p.id"
-            class="min-w-0 rounded-2xl border-2 bg-white p-4 shadow-sm"
-            :class="p.completado ? 'border-green-700 bg-green-50' : 'border-slate-400'"
+            class="min-w-0 border-l-[6px] pl-4"
+            :class="p.completado ? 'border-green-700' : 'border-slate-700'"
           >
             <p class="flex items-start gap-2 text-xl font-bold text-slate-900">
               <IconBase :name="p.completado ? 'check-circle' : 'clock'" class="mt-0.5" :class="p.completado ? 'text-green-700' : 'text-slate-700'" />
               <span class="min-w-0">{{ p.titulo }}</span>
             </p>
             <p class="mt-1 text-xl font-bold text-sky-900 hora">{{ p.fechaHoraLegible }}</p>
-            <StepNotes class="mt-2" :paso="p" />
+            <StepNotes class="mt-2" :paso="p" plano />
             <p class="mt-2 text-lg font-bold" :class="p.completado ? 'text-green-900' : 'text-slate-800'">
               {{ p.completado ? 'Completado' : 'Pendiente' }}
             </p>

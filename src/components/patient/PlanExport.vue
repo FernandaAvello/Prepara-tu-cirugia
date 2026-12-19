@@ -43,12 +43,12 @@ function descargarCalendario() {
 </script>
 
 <template>
-  <section class="card !border-sky-700 print:hidden" aria-labelledby="exportar-titulo">
+  <section class="border-t-2 border-slate-300 pt-5 print:hidden" aria-labelledby="exportar-titulo">
     <h2 id="exportar-titulo" class="flex items-start gap-2 text-2xl font-bold text-sky-900">
       <IconBase name="calendar" class="mt-1" />
       <span class="min-w-0">Llévate tu plan</span>
     </h2>
-    <p class="mt-1 text-lg text-slate-900">Guarda los recordatorios en tu calendario o imprime el plan en letra grande.</p>
+    <p class="mt-1 text-lg text-slate-900">Guarda los recordatorios en tu calendario o imprime una lista de lo pendiente y lo que ya hiciste.</p>
     <div class="mt-3 flex flex-col gap-3">
       <button type="button" class="btn w-full border-sky-700 bg-sky-700 text-white hover:bg-sky-800" @click="descargarCalendario">
         <IconBase name="calendar" />
@@ -56,7 +56,7 @@ function descargarCalendario() {
       </button>
       <button type="button" class="btn w-full border-sky-700 bg-white text-sky-900 hover:bg-sky-50" @click="imprimir">
         <IconBase name="printer" />
-        <span>Imprimir en letra grande</span>
+        <span>Imprimir mi lista de pasos</span>
       </button>
     </div>
     <p v-if="estado" role="status" class="mt-3 flex items-start gap-2 text-lg font-bold text-green-900">

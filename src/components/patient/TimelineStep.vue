@@ -11,25 +11,20 @@ defineEmits<{ cambiar: [id: string, marcado: boolean] }>()
 
 
 const tema = computed(() => {
-  if (props.paso.completado) return { borde: 'border-green-700', tile: 'bg-green-100 text-green-800', texto: 'text-green-900', icono: 'check' as IconName }
+  if (props.paso.completado) return { borde: 'border-green-700', texto: 'text-green-900', icono: 'check-circle' as IconName }
   switch (props.paso.tipo) {
-    case 'no hacer': return { borde: 'border-red-700', tile: 'bg-red-100 text-red-900', texto: 'text-red-900', icono: 'ban' as IconName }
-    case 'llevar': return { borde: 'border-sky-700', tile: 'bg-sky-100 text-sky-900', texto: 'text-sky-900', icono: 'bag' as IconName }
-    default: return { borde: 'border-sky-700', tile: 'bg-sky-100 text-sky-900', texto: 'text-sky-900', icono: 'arrow-right' as IconName }
+    case 'no hacer': return { borde: 'border-red-700', texto: 'text-red-900', icono: 'ban' as IconName }
+    case 'llevar': return { borde: 'border-sky-700', texto: 'text-sky-900', icono: 'bag' as IconName }
+    default: return { borde: 'border-sky-700', texto: 'text-sky-900', icono: 'arrow-right' as IconName }
   }
 })
 </script>
 
 <template>
-  <li
-    class="min-w-0 rounded-2xl border-2 border-l-[10px] bg-white p-4 shadow-md"
-    :class="[tema.borde, paso.completado ? '!bg-green-50' : '']"
-    :data-paso="paso.id"
-  >
+  <!-- Sin tarjeta: la barra lateral (con icono y etiqueta de texto) agrupa cada paso. -->
+  <li class="min-w-0 border-l-[6px] pl-4" :class="tema.borde" :data-paso="paso.id">
     <div class="flex min-w-0 items-start gap-3">
-      <span class="grid size-12 shrink-0 place-items-center rounded-xl" :class="tema.tile">
-        <IconBase :name="tema.icono" class="!size-7" />
-      </span>
+      <IconBase :name="tema.icono" class="mt-1 !size-7" :class="tema.texto" />
       <div class="min-w-0">
         <!-- El tipo se dice una vez, como texto junto al icono de color (sin chip). -->
         <p class="text-base font-bold" :class="tema.texto">
@@ -39,20 +34,13 @@ const tema = computed(() => {
       </div>
     </div>
 
-    <p class="mt-3 inline-flex max-w-full items-start gap-2 rounded-xl bg-sky-100 px-3 py-2 text-2xl font-bold text-sky-900 hora">
+    <p class="mt-2 inline-flex max-w-full items-start gap-2 text-2xl font-bold text-sky-900 hora">
       <IconBase name="clock" class="mt-0.5" />
       <span class="min-w-0">{{ paso.fechaHoraLegible }}</span>
     </p>
     <p class="mt-2 text-lg text-slate-800">{{ paso.textoSimple }}</p>
 
-    <StepNotes class="mt-3" :paso="paso" />
-
-    <SpeakButton
-      class="mt-3"
-      :id="`paso-${paso.id}`"
-      :texto="`${paso.titulo}. ${paso.fechaHoraLegible}. ${paso.textoSimple}`"
-      variante="claro"
-    />
+    <StepNotes class="mt-3" :paso="paso" plano />
 
     <label
       v-if="!soloLectura"
@@ -69,5 +57,12 @@ const tema = computed(() => {
         {{ paso.completado ? 'Completado (toca para deshacer)' : 'Ya lo cumplí' }}<span class="sr-only">: {{ paso.titulo }}</span>
       </span>
     </label>
+
+    <SpeakButton
+      class="mt-1 !justify-start !px-0"
+      :id="`paso-${paso.id}`"
+      :texto="`${paso.titulo}. ${paso.fechaHoraLegible}. ${paso.textoSimple}`"
+      variante="texto"
+    />
   </li>
 </template>

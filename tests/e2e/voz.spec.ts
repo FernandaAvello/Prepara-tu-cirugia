@@ -75,15 +75,6 @@ test.describe('Lectura en voz alta', () => {
     await page.locator('h1').waitFor()
   })
 
-  test('elige sola la mejor voz en español y solo ofrece voces en español', async ({ page }) => {
-    await page.getByText('Voz de lectura').click()
-    const select = page.getByLabel('Voz', { exact: true })
-    await expect(select).toHaveValue('Microsoft Catalina Online (Natural) - Spanish (Chile)')
-    const opciones = await select.locator('option').allTextContents()
-    expect(opciones).toHaveLength(3)
-    expect(opciones.join(' ')).not.toContain('English')
-  })
-
   test('lee el próximo paso por frases, con la hora en palabras y la voz elegida', async ({ page }) => {
     const hero = page.getByRole('region', { name: 'Tu próximo paso' })
     const boton = hero.getByRole('button', { name: 'Escuchar este paso' })
@@ -97,7 +88,7 @@ test.describe('Lectura en voz alta', () => {
     expect(todo).toContain('ocho y media de la mañana')
     expect(todo).not.toMatch(/\d{2}:\d{2}/)
     expect(habladas.every((h) => h.voz === 'Microsoft Catalina Online (Natural) - Spanish (Chile)')).toBe(true)
-    expect(habladas.every((h) => h.rate === 0.85)).toBe(true)
+    expect(habladas.every((h) => h.rate === 0.85)).toBe(true) // velocidad fija y pausada
 
     // Al terminar la última frase el botón vuelve a su estado inicial.
     await page.evaluate(() => (window as unknown as { __terminarLectura: () => void }).__terminarLectura())
@@ -134,41 +125,35 @@ test.describe('Lectura en voz alta', () => {
     ).toHaveAttribute('aria-pressed', 'false')
   })
 
-  test('la velocidad elegida se usa y se recuerda', async ({ page }) => {
-    await page.getByText('Voz de lectura').click()
-    await page.getByText('Lenta', { exact: true }).click()
-    await page.reload()
-    await page.getByRole('region', { name: 'Tu próximo paso' }).getByRole('button', { name: 'Escuchar este paso' }).click()
-    expect((await dichas(page)).every((h) => h.rate === 0.7)).toBe(true)
-  })
-
-  test('«Probar voz» usa la voz elegida', async ({ page }) => {
-    await page.getByText('Voz de lectura').click()
-    await page.getByLabel('Voz', { exact: true }).selectOption('Microsoft Sabina Online (Natural) - Spanish (Mexico)')
-    await page.getByRole('button', { name: 'Detener prueba' }).waitFor() // al elegir una voz suena una muestra
-    const habladas = await dichas(page)
-    expect(habladas.at(-1)?.voz).toBe('Microsoft Sabina Online (Natural) - Spanish (Mexico)')
-  })
-
-  test('el panel es accesible (axe), usable con teclado y no desborda al 200 % en 360 px', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 })
-    await page.getByText('Voz de lectura').click()
-    await textoAl200(page)
-    const r = await sinDesborde(page)
-    expect(r.scrollWidth).toBeLessThanOrEqual(r.innerWidth)
-    expect(r.fuera).toEqual([])
-    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
-    expect(axe.violations.map((v) => v.id)).toEqual([])
-  })
 })
 
-test('sin voz en español: avisa y no ofrece botones de lectura', async ({ page }) => {
+test('los botones de lectura son accesibles (axe) y no desbordan a 360 px con texto al 200 %', async ({ page }) => {
+  await simularVoz(page, VOCES_ES)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/#/plan/PAC-061')
+  await page.locator('h1').waitFor()
+  await textoAl200(page)
+  await page.getByRole('region', { name: 'Tu próximo paso' }).getByRole('button', { name: 'Escuchar este paso' }).click()
+  const r = await sinDesborde(page)
+  expect(r.scrollWidth).toBeLessThanOrEqual(r.innerWidth)
+  expect(r.fuera).toEqual([])
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
+  expect(axe.violations.map((v) => v.id)).toEqual([])
+})
+
+test('no hay panel de ajustes de voz: la voz se elige sola', async ({ page }) => {
+  await simularVoz(page, VOCES_ES)
+  await page.goto('/#/plan/PAC-061')
+  await page.locator('h1').waitFor()
+  await expect(page.getByText('Voz de lectura')).toHaveCount(0)
+  await expect(page.getByRole('combobox')).toHaveCount(0)
+})
+
+test('sin voz en español: no ofrece botones de lectura', async ({ page }) => {
   await simularVoz(page, [VOCES_ES[3]])
   await page.goto('/#/plan/PAC-061')
   await page.locator('h1').waitFor()
   await expect(page.getByRole('button', { name: 'Escuchar este paso' })).toHaveCount(0)
-  await page.getByText('Voz de lectura').click()
-  await expect(page.getByText('Tu dispositivo no tiene una voz en español')).toBeVisible()
 })
 
 test('sin soporte de voz en el navegador: no se muestra ningún control de voz', async ({ page }) => {
@@ -178,5 +163,4 @@ test('sin soporte de voz en el navegador: no se muestra ningún control de voz',
   await page.goto('/#/plan/PAC-061')
   await page.locator('h1').waitFor()
   await expect(page.getByRole('button', { name: 'Escuchar este paso' })).toHaveCount(0)
-  await expect(page.getByText('Voz de lectura')).toHaveCount(0)
 })

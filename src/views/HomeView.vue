@@ -45,7 +45,7 @@ const colores = [
       <span>Continuar con {{ ultimo }}</span>
     </RouterLink>
 
-    <section aria-labelledby="demo-titulo" class="rounded-2xl bg-white/70 p-4">
+    <section aria-labelledby="demo-titulo">
       <h2 id="demo-titulo" class="text-2xl font-bold text-slate-900">¿Solo quieres probar?</h2>
       <p class="mt-1 text-lg text-slate-800">Toca un paciente de ejemplo.</p>
       <ul class="m-0 mt-3 flex list-none flex-col gap-3 p-0">
@@ -68,9 +68,9 @@ const colores = [
       </ul>
     </section>
 
-    <section aria-labelledby="enf-titulo" class="rounded-2xl border-2 border-sky-700 bg-sky-50 p-4">
+    <section aria-labelledby="enf-titulo" class="border-t-2 border-slate-300 pt-5">
       <h2 id="enf-titulo" class="text-2xl font-bold text-sky-900">¿Eres del equipo de enfermería?</h2>
-      <RouterLink to="/enfermera" class="btn mt-3 w-full border-sky-700 bg-sky-700 text-white hover:bg-sky-800">
+      <RouterLink to="/enfermera" class="btn-secondary mt-3 w-full">
         <IconBase name="pulse" />
         <span>Ver quién necesita ayuda</span>
       </RouterLink>

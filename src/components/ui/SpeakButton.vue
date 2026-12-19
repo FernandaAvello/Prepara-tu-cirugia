@@ -8,8 +8,11 @@ const props = defineProps<{
   id: string
   texto: string
   etiqueta?: string
-  /** 'oscuro' para fondos azules oscuros; 'claro' para tarjetas blancas. */
-  variante?: 'oscuro' | 'claro'
+  /**
+   * 'oscuro': borde blanco sobre fondo azul. 'texto': discreto, sin recuadro
+   * (para repetirlo en cada paso sin recargar la pantalla).
+   */
+  variante?: 'oscuro' | 'texto'
 }>()
 
 const { disponible, hablandoId, alternar } = useSpeech()
@@ -20,11 +23,11 @@ const leyendo = computed(() => hablandoId.value === props.id)
   <button
     v-if="disponible"
     type="button"
-    class="btn w-full print:hidden"
+    class="btn print:hidden"
     :class="
       variante === 'oscuro'
-        ? 'border-white bg-transparent text-white hover:bg-white/20'
-        : 'border-sky-700 bg-white text-sky-900 hover:bg-sky-50'
+        ? 'w-full border-white bg-transparent text-white hover:bg-white/20'
+        : 'border-transparent bg-transparent text-sky-900 underline hover:bg-sky-50'
     "
     :aria-pressed="leyendo"
     @click="alternar(id, texto)"

@@ -19,7 +19,7 @@ function probarCA7() {
 </script>
 
 <template>
-  <section class="card" aria-labelledby="reloj-titulo">
+  <section aria-labelledby="reloj-titulo">
     <h2 id="reloj-titulo" class="flex items-start gap-2 text-xl font-bold">
       <IconBase name="clock" class="mt-0.5" />
       <span class="min-w-0">Fecha y hora simulada</span>
