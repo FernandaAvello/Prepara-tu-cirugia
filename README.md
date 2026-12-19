@@ -154,5 +154,16 @@ El trabajo se hizo por fases, con un commit verificado por cada una (tipos, domi
 
 Algunas cosas se probaron y se descartaron (el panel de ajustes de voz, las notificaciones locales y una lista «Qué llevar» aparte); los motivos están en «Decisiones de diseño» y «Alternativas descartadas». Las pruebas no se debilitaron para hacerlas pasar: cuando una falló, se corrigió la app.
 
+## Tiempo invertido
+El desarrollo completo tomó **6 horas**, repartidas en tres etapas:
+
+| Etapa | Duración | Actividades |
+|---|---|---|
+| Investigación y diseño | 1 h | Comprensión de los requerimientos y revisión de la documentación entregada. Definición del problema y lluvia de ideas sobre el diseño. Elección de las tecnologías. Investigación de criterios de accesibilidad para personas mayores. |
+| Desarrollo | 4 h | Revisión del plan de implementación propuesto por Claude Code y ajuste de las instrucciones. Implementación por fases. Refinamiento del diseño, pruebas y corrección de hallazgos. |
+| Documentación y entrega | 1 h | Redacción del README, revisión de lo producido y publicación del proyecto. |
+
+La distribución refleja el enfoque de trabajo: una etapa inicial de investigación, para decidir con fundamento qué construir y con qué, y una de desarrollo guiada por especificaciones y pruebas. Cada fase se verificó con pruebas automatizadas antes de pasar a la siguiente.
+
 ## Uso de IA
 Se trabajó con **Spec-Driven Development** y Claude Code: primero se leyeron las especificaciones y los datos reales, se escribió un plan y se implementó en el orden tipos → dominio + pruebas → UI → Playwright/axe → PWA → documentación. La IA escribió el código; los criterios de aceptación, las capturas y los resultados de este documento provienen de ejecuciones reales.
