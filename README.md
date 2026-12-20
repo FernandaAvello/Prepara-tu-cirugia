@@ -21,6 +21,9 @@ Requiere Node 20+ y `npx playwright install chromium` la primera vez. `npm run s
 
 Ruta rápida: en **Inicio**, tocar «PAC-061» (CA1–CA3), luego **Enfermera** → «Probar caso CA7».
 
+## Despliegue
+La versión en línea se publica en **GitHub Pages** con un flujo de GitHub Actions (`.github/workflows/deploy.yml`): en cada push a `main` instala, corre `npm test`, hace el build y publica `dist/`. Si una prueba falla, no se despliega. Como el sitio vive en `/<repositorio>/`, el flujo define `BASE_PATH` y `vite.config.ts` lo usa como `base`; sin esa variable (desarrollo y pruebas) la base es la raíz. El router usa *hash*, así que recargar una ruta no necesita configuración del servidor.
+
 ## Historias de usuario → dónde se cumplen
 
 | Historia | Dónde | Prueba |
@@ -43,7 +46,7 @@ Quien se opera suele recibir una hoja con horas dispersas. Lo que más daño hac
 
 ## Decisiones de diseño
 
-- **Dominio puro** (`src/domain/`, sin Vue): fechas, plan, diferencias, triage, decodificador N°231 y texto de resumen. Se prueban con Vitest usando `ejemplos_aceptacion.json` como fuente de verdad.
+- **Dominio puro** (`src/domain/`, sin Vue): fechas, plan, diferencias, triage, decodificador N°231, texto de resumen y contenido del PDF (`hojaPlan.ts`). Se prueban con Vitest usando `ejemplos_aceptacion.json` como fuente de verdad.
 - **Fechas sin zona horaria**: se parsean a mano y se calculan en minutos sobre `Date.UTC`, sin `new Date(texto)`, para evitar saltos por zona horaria. Los desfases fraccionarios (-11,5 h) son exactos.
 - **Tipos fieles al JSON** (`paso_id`, `"no hacer"` con espacio, `pasos_marcados`…), sin renombrar los archivos fuente.
 - **Orden cronológico real**: el JSON no viene ordenado por hora y hay empates; se ordena por fecha calculada con desempate estable.
@@ -152,7 +155,7 @@ El trabajo se hizo por fases, con un commit verificado por cada una (tipos, domi
 | 4. QA y accesibilidad | CA1–CA7 como pruebas de Playwright, axe en cada vista y corrección de hallazgos | Playwright + axe |
 | 5. Mejoras | Lectura en voz alta, alto contraste y PDF, rediseño visual, vista de acompañante y página de preguntas y glosario | Una prueba por función |
 | 6. Calidad | Cambio de hora de Chile con reloj fijo y varias zonas del equipo, prueba sin conexión de lo nuevo, revisión de privacidad y Lighthouse | Vitest, Playwright y Lighthouse |
-| 7. Entrega | README, capturas y revisión final | `npm test`, `npm run test:e2e`, `npm run build` |
+| 7. Entrega | README, capturas, revisión final y publicación en GitHub Pages | `npm test`, `npm run test:e2e`, `npm run build` y flujo de despliegue |
 
 Algunas cosas se probaron y se descartaron (el panel de ajustes de voz, las notificaciones locales y una lista «Qué llevar» aparte); los motivos están en «Decisiones de diseño» y «Alternativas descartadas». Las pruebas no se debilitaron para hacerlas pasar: cuando una falló, se corrigió la app.
 
