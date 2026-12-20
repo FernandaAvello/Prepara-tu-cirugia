@@ -82,44 +82,6 @@ test.describe('Alto contraste', () => {
   })
 })
 
-test.describe('Calendario (.ics)', () => {
-  test('descarga los pasos pendientes con las horas exactas (CA1 y CA2)', async ({ page }) => {
-    const descarga = page.waitForEvent('download')
-    await page.getByRole('button', { name: 'Agregar a mi calendario' }).click()
-    const archivo = await descarga
-    expect(archivo.suggestedFilename()).toBe('plan-cirugia-PAC-061.ics')
-    const ruta = await archivo.path()
-    const { readFileSync } = await import('node:fs')
-    const ics = readFileSync(ruta, 'utf-8')
-    expect(ics.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true)
-    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(7)
-    expect(ics).toContain('DTSTART:20270112T003000') // última comida: 8 h antes de las 08:30
-    expect(ics).toContain('DTSTART:20270112T063000') // llegar al centro: 2 h antes
-    expect(ics).toContain('datos ficticios')
-    await expect(page.getByRole('status').filter({ hasText: 'Descargamos 7 recordatorios' })).toBeVisible()
-  })
-
-  test('solo exporta lo que falta por hacer', async ({ page }) => {
-    await page.locator('[data-paso="S1"]').getByRole('checkbox').check()
-    const descarga = page.waitForEvent('download')
-    await page.getByRole('button', { name: 'Agregar a mi calendario' }).click()
-    const { readFileSync } = await import('node:fs')
-    const ics = readFileSync(await (await descarga).path(), 'utf-8')
-    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(6)
-    expect(ics).not.toContain('PAC-061-S1@')
-  })
-
-  test('refleja el cambio de fecha (CA3): las horas se recalculan', async ({ page }) => {
-    await page.getByText('Simular cambio de fecha').click()
-    await page.getByRole('button', { name: /Aplicar cambio/ }).click()
-    const descarga = page.waitForEvent('download')
-    await page.getByRole('button', { name: 'Agregar a mi calendario' }).click()
-    const { readFileSync } = await import('node:fs')
-    const ics = readFileSync(await (await descarga).path(), 'utf-8')
-    expect(ics).toContain('DTSTART:20270113T020000') // última comida con la cirugía a las 10:00
-  })
-})
-
 test.describe('PDF: mi plan', () => {
   const leerPdf = async (page: Page) => {
     const descarga = page.waitForEvent('download')

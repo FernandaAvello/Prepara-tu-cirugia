@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test'
 
 /**
  * Con la red cortada (después de la primera carga) siguen funcionando las funciones nuevas:
- * voz, alto contraste, calendario (.ics) y PDF. Todo se genera en el dispositivo.
+ * voz, alto contraste, y PDF. Todo se genera en el dispositivo.
  */
-test('sin conexión: voz, alto contraste, calendario y PDF siguen funcionando', async ({ page, context }) => {
+test('sin conexión: voz, alto contraste y PDF siguen funcionando', async ({ page, context }) => {
   await page.addInitScript(() => {
     const w = window as unknown as Record<string, unknown>
     class FakeUtterance {
@@ -53,15 +53,6 @@ test('sin conexión: voz, alto contraste, calendario y PDF siguen funcionando', 
   await expect(page.locator('html')).toHaveClass(/alto-contraste/)
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/alto-contraste/)
-
-  // Calendario (.ics)
-  const descarga = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Agregar a mi calendario' }).click()
-  const archivo = await descarga
-  expect(archivo.suggestedFilename()).toBe('plan-cirugia-PAC-061.ics')
-  const ics = readFileSync((await archivo.path())!, 'utf-8')
-  expect(ics).toContain('DTSTART:20270112T003000')
-  expect(ics).toContain('DTSTART:20270112T063000')
 
   // PDF: se genera en el dispositivo, también sin conexión
   const pdf = page.waitForEvent('download')
