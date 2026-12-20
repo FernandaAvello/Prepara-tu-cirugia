@@ -120,90 +120,54 @@ test.describe('Calendario (.ics)', () => {
   })
 })
 
-test.describe('Impresión: lista de pendientes y listos', () => {
-  test('en pantalla la hoja de impresión no se ve', async ({ page }) => {
-    await expect(page.locator('[data-impresion]')).toBeHidden()
+test.describe('PDF: mi plan', () => {
+  const leerPdf = async (page: Page) => {
+    const descarga = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Descargar mi plan en PDF' }).click()
+    const archivo = await descarga
+    const { readFileSync } = await import('node:fs')
+    return { nombre: archivo.suggestedFilename(), texto: readFileSync((await archivo.path())!, 'latin1').replace(/\\([()])/g, '$1') }
+  }
+
+  test('descarga un PDF con la cirugía, el centro y la lista de pasos', async ({ page }) => {
+    const { nombre, texto } = await leerPdf(page)
+    expect(nombre).toBe('plan-cirugia-PAC-061.pdf')
+    expect(texto.startsWith('%PDF-')).toBe(true)
+    expect(texto).toContain('Mi plan para la cirug')
+    expect(texto).toContain('PAC-061')
+    expect(texto).toContain('08:30 del 12 de enero de 2027') // la cirugía
+    expect(texto).toContain('Centro M') // centro médico
+    expect(texto).toContain('Avenida Ficticia 1234')
+    expect(texto).toContain('Pendientes (7)')
+    expect(texto).toContain('Desde las 00:30 del 12 de enero') // CA1
+    expect(texto).toContain('06:30 del 12 de enero') // CA2
+    expect(texto).toContain('no son indicaciones m') // aviso de datos ficticios (R8)
   })
 
-  test('al imprimir solo sale la lista: se oculta la app y se mantiene el aviso de datos ficticios', async ({ page }) => {
-    await page.emulateMedia({ media: 'print' })
-    const hoja = page.locator('[data-impresion]')
-    await expect(hoja).toBeVisible()
-    await expect(hoja.getByRole('heading', { name: 'Pendientes (7)' })).toBeVisible()
-    await expect(hoja.getByRole('heading', { name: 'Listos (0)' })).toBeVisible()
-    // Nada de la pantalla interactiva.
-    await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeHidden()
-    await expect(page.getByRole('region', { name: 'Tu próximo paso' })).toBeHidden()
-    await expect(page.locator('[data-paso="S1"]')).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Agregar a mi calendario' })).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Alto contraste' })).toBeHidden()
-    await expect(page.getByRole('complementary', { name: 'Aviso de datos ficticios' })).toBeVisible()
-  })
-
-  test('separa lo pendiente de lo listo y conserva las horas exactas (CA1 y CA2)', async ({ page }) => {
+  test('separa lo pendiente de lo listo', async ({ page }) => {
     await page.locator('[data-paso="S1"]').getByRole('checkbox').check()
     await page.locator('[data-paso="S2"]').getByRole('checkbox').check()
-    await page.emulateMedia({ media: 'print' })
-    const hoja = page.locator('[data-impresion]')
-    await expect(hoja.getByRole('heading', { name: 'Pendientes (5)' })).toBeVisible()
-    await expect(hoja.getByRole('heading', { name: 'Listos (2)' })).toBeVisible()
-    const pendientes = hoja.locator('section[aria-labelledby="imp-pendientes"]')
-    const listos = hoja.locator('section[aria-labelledby="imp-listos"]')
-    await expect(pendientes.locator('[data-imp-paso="S4"]')).toContainText('Desde las 00:30 del 12 de enero')
-    await expect(pendientes.locator('[data-imp-paso="S5"]')).toContainText('06:30')
-    await expect(pendientes.locator('[data-imp-paso="S1"]')).toHaveCount(0)
-    await expect(listos.locator('[data-imp-paso="S1"]')).toContainText('Suspender el medicamento indicado')
-    await expect(listos.locator('[data-imp-paso="S2"]')).toHaveCount(1)
+    const { texto } = await leerPdf(page)
+    expect(texto).toContain('Pendientes (5)')
+    expect(texto).toContain('Listos (2)')
   })
 
-  test('marca los pasos críticos con texto y muestra Antes / Nuevo tras un cambio de fecha (CA3)', async ({ page }) => {
+  test('tras un cambio de fecha muestra Antes y Nuevo (CA3)', async ({ page }) => {
     await page.getByText('Simular cambio de fecha').click()
     await page.getByRole('button', { name: /Aplicar cambio/ }).click()
-    await page.emulateMedia({ media: 'print' })
-    const hoja = page.locator('[data-impresion]')
-    await expect(hoja).toContainText('La fecha cambió')
-    await expect(hoja.locator('[data-imp-paso="S1"]')).toContainText('Paso crítico')
-    const s4 = hoja.locator('[data-imp-paso="S4"]')
-    await expect(s4).toContainText('Antes:')
-    await expect(s4).toContainText('Nuevo:')
-    await expect(s4).toContainText('Desde las 02:00 del 13 de enero')
+    const { texto } = await leerPdf(page)
+    expect(texto).toContain('La fecha cambi')
+    expect(texto).toContain('Antes: ')
+    expect(texto).toContain('Nuevo: Desde las 02:00 del 13 de enero')
   })
 
-  test('imprime en negro sobre blanco y con letra grande (pt, sin depender del tamaño de pantalla)', async ({ page }) => {
-    await page.emulateMedia({ media: 'print' })
-    const m = await page.evaluate(() => {
-      const li = document.querySelector<HTMLElement>('[data-imp-paso="S1"]')!
-      const titulo = li.querySelector('p')!
-      return {
-        fondo: getComputedStyle(li).backgroundColor,
-        color: getComputedStyle(titulo).color,
-        // 15pt = 20px
-        tamano: parseFloat(getComputedStyle(titulo).fontSize),
-      }
-    })
-    expect(m.fondo).toBe('rgb(255, 255, 255)')
-    expect(m.color).toBe('rgb(0, 0, 0)')
-    expect(m.tamano).toBeGreaterThanOrEqual(20)
+  test('avisa al terminar y el botón sigue siendo accesible', async ({ page }) => {
+    await leerPdf(page)
+    await expect(page.getByRole('status').filter({ hasText: 'Descargamos tu plan en PDF' })).toBeVisible()
+    expect(await axe(page)).toEqual([])
   })
 
-  test('cada paso cabe entero en una página y no se corta a la derecha', async ({ page }) => {
-    await page.emulateMedia({ media: 'print' })
-    await page.setViewportSize({ width: 700, height: 900 })
-    const r = await sinDesborde(page)
-    expect(r.scrollWidth).toBeLessThanOrEqual(r.innerWidth)
-    expect(r.fuera).toEqual([])
-    const evita = await page.evaluate(() => getComputedStyle(document.querySelector('[data-imp-paso="S1"]')!).breakInside)
-    expect(evita).toBe('avoid')
-  })
-
-  test('el botón abre el diálogo de impresión', async ({ page }) => {
-    await page.evaluate(() => {
-      ;(window as unknown as { __impreso: number }).__impreso = 0
-      window.print = () => {
-        ;(window as unknown as { __impreso: number }).__impreso++
-      }
-    })
-    await page.getByRole('button', { name: 'Imprimir mi lista de pasos' }).click()
-    expect(await page.evaluate(() => (window as unknown as { __impreso: number }).__impreso)).toBe(1)
+  test('ya no hay botón de imprimir', async ({ page }) => {
+    await expect(page.getByRole('button', { name: /Imprimir/ })).toHaveCount(0)
   })
 })

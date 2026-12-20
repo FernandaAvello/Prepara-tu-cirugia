@@ -53,7 +53,7 @@ function cambiarLetra(dir: 1 | -1) {
       Saltar al contenido
     </a>
 
-    <header class="bg-sky-700 text-white print:hidden">
+    <header class="bg-sky-700 text-white">
       <div class="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
         <RouterLink to="/" class="flex min-h-12 min-w-0 items-center gap-3 text-xl font-bold leading-tight text-white no-underline">
           <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-sky-700 shadow">

@@ -7,19 +7,18 @@ import TimelineStep from '../components/patient/TimelineStep.vue'
 import SimulationPanel from '../components/patient/SimulationPanel.vue'
 import ShareSummary from '../components/patient/ShareSummary.vue'
 import PlanExport from '../components/patient/PlanExport.vue'
-import PrintPlan from '../components/patient/PrintPlan.vue'
 import CodeEntryForm from '../components/CodeEntryForm.vue'
 import IconBase from '../components/ui/IconBase.vue'
 import { usePatientPlan } from '../composables/usePatientPlan'
 import { useAnnouncer } from '../composables/useAnnouncer'
 import { formatDiaCompleto, formatHora } from '../domain/dateCalculator'
-import { tablasN231 } from '../data'
+import { establecimiento, tablasN231 } from '../data'
 
 const route = useRoute()
 const codigo = computed(() => String(route.params.codigo ?? ''))
 const {
   paciente, procedimiento, estado, inicioOriginal, inicioActual, hayCambio, plan, avance, siguiente,
-  cambioDisponible, resumen, queryCompartir, alternar, aplicarCambio, restaurar,
+  cambioDisponible, direccion, resumen, queryCompartir, alternar, aplicarCambio, restaurar,
 } = usePatientPlan(codigo)
 const { announce } = useAnnouncer()
 
@@ -64,7 +63,7 @@ function onRestaurar() {
 
 <template>
   <template v-if="paciente && procedimiento">
-    <div class="print:hidden">
+    <div>
     <RouterLink to="/" class="btn-ghost -ml-2 !justify-start !px-2">
       <IconBase name="arrow-left" />
       <span>Cambiar de paciente o código</span>
@@ -107,7 +106,16 @@ function onRestaurar() {
         <IconBase name="info" />
         <span>Preguntas y palabras de salud</span>
       </RouterLink>
-      <PlanExport :plan="plan" :codigo="paciente.paciente_id" :procedimiento="procedimiento.nombre" />
+      <PlanExport
+        :plan="plan"
+        :codigo="paciente.paciente_id"
+        :procedimiento="procedimiento.nombre"
+        :inicio="inicioActual"
+        :inicio-original="hayCambio ? inicioOriginal : undefined"
+        :centro="establecimiento.nombre"
+        :direccion="direccion.legible"
+        :recepcion="establecimiento.recepcion"
+      />
       <ShareSummary
         :texto="resumen"
         :vista-simple="{ name: 'acompanante', params: { codigo: paciente.paciente_id }, query: queryCompartir }"
@@ -121,13 +129,6 @@ function onRestaurar() {
     </div>
     </div>
 
-    <PrintPlan
-      :plan="plan"
-      :codigo="paciente.paciente_id"
-      :procedimiento="procedimiento.nombre"
-      :inicio="inicioActual"
-      :inicio-original="hayCambio ? inicioOriginal : undefined"
-    />
   </template>
 
   <template v-else>

@@ -14,7 +14,7 @@ function aplicarLibre() {
 </script>
 
 <template>
-  <details class="border-t-2 border-slate-300 pt-3 print:hidden">
+  <details class="border-t-2 border-slate-300 pt-3">
     <summary class="min-h-12 cursor-pointer py-2.5 text-lg font-bold text-sky-900">Simular cambio de fecha (solo demostración)</summary>
     <div class="mt-2 flex flex-col gap-4">
       <div v-if="cambio">

@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test'
 
 /**
  * Con la red cortada (después de la primera carga) siguen funcionando las funciones nuevas:
- * voz, alto contraste, calendario (.ics) e impresión. Todo se genera en el dispositivo.
+ * voz, alto contraste, calendario (.ics) y PDF. Todo se genera en el dispositivo.
  */
-test('sin conexión: voz, alto contraste, calendario e impresión siguen funcionando', async ({ page, context }) => {
+test('sin conexión: voz, alto contraste, calendario y PDF siguen funcionando', async ({ page, context }) => {
   await page.addInitScript(() => {
     const w = window as unknown as Record<string, unknown>
     class FakeUtterance {
@@ -29,9 +29,6 @@ test('sin conexión: voz, alto contraste, calendario e impresión siguen funcion
     })
     w.SpeechSynthesisUtterance = FakeUtterance
     w.__dichas = dichas
-    w.print = () => {
-      w.__impresiones = (Number(w.__impresiones) || 0) + 1
-    }
   })
 
   // Primera carga con red: el service worker precachea la app.
@@ -66,12 +63,10 @@ test('sin conexión: voz, alto contraste, calendario e impresión siguen funcion
   expect(ics).toContain('DTSTART:20270112T003000')
   expect(ics).toContain('DTSTART:20270112T063000')
 
-  // Impresión: hoja propia visible solo al imprimir
-  await page.getByRole('button', { name: 'Imprimir mi lista de pasos' }).click()
-  expect(await page.evaluate(() => (window as unknown as { __impresiones: number }).__impresiones)).toBe(1)
-  const hoja = page.locator('[data-impresion]')
-  await expect(hoja).toBeHidden()
-  await page.emulateMedia({ media: 'print' })
-  await expect(hoja).toBeVisible()
-  await expect(hoja).toContainText('Pendientes')
+  // PDF: se genera en el dispositivo, también sin conexión
+  const pdf = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Descargar mi plan en PDF' }).click()
+  const archivoPdf = await pdf
+  expect(archivoPdf.suggestedFilename()).toBe('plan-cirugia-PAC-061.pdf')
+  expect(readFileSync((await archivoPdf.path())!, 'latin1')).toContain('Pendientes \\(7\\)')
 })

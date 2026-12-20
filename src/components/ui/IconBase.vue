@@ -1,7 +1,7 @@
 <script setup lang="ts">
 export type IconName =
   | 'check' | 'check-circle' | 'alert' | 'ban' | 'bag' | 'clock' | 'calendar' | 'clipboard'
-  | 'building' | 'pulse' | 'copy' | 'phone' | 'search' | 'info' | 'undo' | 'arrow-right' | 'home' | 'share' | 'volume' | 'arrow-left' | 'users' | 'type' | 'contrast' | 'printer'
+  | 'building' | 'pulse' | 'copy' | 'phone' | 'search' | 'info' | 'undo' | 'arrow-right' | 'home' | 'share' | 'volume' | 'arrow-left' | 'users' | 'type' | 'contrast' | 'download'
 
 defineProps<{ name: IconName }>()
 
@@ -29,7 +29,7 @@ const paths: Record<IconName, string> = {
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
   contrast: '<circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/>',
-  printer: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
 }
 </script>
 

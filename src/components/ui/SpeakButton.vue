@@ -23,7 +23,7 @@ const leyendo = computed(() => hablandoId.value === props.id)
   <button
     v-if="disponible"
     type="button"
-    class="btn print:hidden"
+    class="btn"
     :class="
       variante === 'oscuro'
         ? 'w-full border-white bg-transparent text-white hover:bg-white/20'

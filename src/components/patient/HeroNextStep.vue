@@ -34,7 +34,7 @@ const texto = computed(() =>
       <p class="mt-3 text-lg">{{ paso.textoSimple }}</p>
       <StepNotes class="mt-3" :paso="paso" />
       <div class="mt-4 flex flex-col gap-3">
-        <button v-if="!soloLectura" type="button" class="btn-light w-full !min-h-14 text-xl print:hidden" @click="$emit('marcar', paso.id)">
+        <button v-if="!soloLectura" type="button" class="btn-light w-full !min-h-14 text-xl" @click="$emit('marcar', paso.id)">
           <IconBase name="check-circle" />
           <span>Ya lo cumplí<span class="sr-only">: {{ paso.titulo }}</span></span>
         </button>

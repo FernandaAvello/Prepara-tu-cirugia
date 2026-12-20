@@ -118,19 +118,6 @@ html.alto-contraste a:not([class*='btn']) {
   text-decoration: underline;
 }
 
-/* Impresión: no se imprime la pantalla, sino la hoja propia de PrintPlan (lista de pendientes
-   y listos). Aquí solo se asegura blanco y negro y que el contenido use todo el ancho. */
-@media print {
-  *, *::before, *::after {
-    background: #fff !important;
-    color: #000 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-  [class*='border'] { border-color: #000 !important; }
-  main { max-width: none !important; padding: 0 !important; }
-}
-
 /* Las tarjetas llevan borde slate-300: es decorativo (el contenido ya está separado por
    espacio y títulos). Los CONTROLES (campos, casillas, botones) usan bordes ≥ 3:1. */
 @utility card {
